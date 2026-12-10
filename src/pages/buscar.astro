@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout meta={{ title: 'Buscar', description: 'Busca en ZapatosModa guías, tendencias y artículos sobre calzado: tallas, pisada, materiales, marcas y cómo combinar tus zapatos.', path: '/buscar/', noindex: true }}>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <section class="container search">
+    <p class="eyebrow">Buscador</p>
+    <h1>¿Qué <span class="holo">zapato</span> buscas?</h1>
+    <div id="buscar" class="pagefind"></div>
+    <noscript><p>El buscador necesita JavaScript. También puedes explorar las secciones desde el menú.</p></noscript>
+  </section>
+</BaseLayout>
+
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    // eslint-disable-next-line no-undef
+    const ui = new PagefindUI({
+      element: '#buscar',
+      showSubResults: true,
+      showImages: false,
+      translations: {
+        placeholder: 'Busca un zapato, una marca o una duda…',
+        zero_results: 'No hay resultados para [SEARCH_TERM]. Prueba con otra palabra.',
+      },
+    });
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) ui.triggerSearch(q);
+  });
+</script>
+
+<style>
+  .search {
+    padding-top: 56px;
+    max-width: 920px;
+  }
+  .search h1 {
+    margin-block: 14px 36px;
+    font-size: var(--fs-hero);
+  }
+  .pagefind {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: #f2c46d;
+    --pagefind-ui-text: #f4eeff;
+    --pagefind-ui-background: #1f1238;
+    --pagefind-ui-border: rgba(244, 238, 255, 0.18);
+    --pagefind-ui-tag: #2b1846;
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 14px;
+    --pagefind-ui-font: var(--font-body);
+  }
+  .pagefind :global(.pagefind-ui__result-link) {
+    color: var(--star);
+  }
+  .pagefind :global(mark) {
+    background: rgba(242, 196, 109, 0.3);
+    color: inherit;
+  }
+</style>

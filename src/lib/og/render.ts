@@ -92,7 +92,7 @@ export async function renderOgSvg(input: OgInput): Promise<string> {
 }
 
 /** Imagen OG de 1200×630 en PNG con la identidad de la web. */
-export async function renderOgImage(input: OgInput): Promise<Uint8Array> {
+export async function renderOgImage(input: OgInput): Promise<Uint8Array<ArrayBuffer>> {
   const svg = await renderOgSvg(input);
   const png = new Resvg(svg, { fitTo: { mode: 'width', value: WIDTH } }).render().asPng();
   return new Uint8Array(png);

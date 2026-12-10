@@ -1,5 +1,5 @@
-import { relForLink } from './links';
-import type { LinkRel } from './schema';
+import { relForLink } from './links.ts';
+import type { LinkRel } from './schema.ts';
 
 type Node = {
   type: string;

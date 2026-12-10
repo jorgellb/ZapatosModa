@@ -4,16 +4,23 @@ import Constellations from '../components/Constellations.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { CATEGORIES, SITE } from '../config/site';
 import { getPublishedArticles } from '../lib/content/queries';
+import anybodyItalic from '@fontsource-variable/anybody/files/anybody-latin-standard-italic.woff2?url';
 
 const latest = (await getPublishedArticles()).slice(0, 6);
 ---
 
 <BaseLayout meta={{ title: 'ZapatosModa — El universo del calzado', description: SITE.description, path: '/' }}>
+  <link slot="head" rel="preload" href={anybodyItalic} as="font" type="font/woff2" crossorigin />
   <section class="hero container">
     <div class="nebula" aria-hidden="true"></div>
     <div class="hero-copy">
       <p class="eyebrow">El universo del calzado</p>
-      <h1 class="breathe">Cada pie tiene <span class="holo">su zapato.</span> Vamos a encontrarlo.</h1>
+      <h1 class="breathe">
+        <span class="line">Cada pie tiene</span>
+        <span class="line"><span class="holo">su zapato.</span></span>
+        <span class="line">Vamos a</span>
+        <span class="line">encontrarlo.</span>
+      </h1>
       <p class="lead">Talla, pisada, ocasión y color. Te guiamos paso a paso y te contamos la moda del calzado sin tecnicismos.</p>
       <div class="ctas">
         <a class="btn" href="/guias/">Explorar guías</a>
@@ -69,8 +76,9 @@ const latest = (await getPublishedArticles()).slice(0, 6);
   .hero {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr 1.05fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     align-items: center;
+    overflow-x: clip;
     gap: 20px;
     min-height: 600px;
     padding-block: 10px 40px;
@@ -96,11 +104,21 @@ const latest = (await getPublishedArticles()).slice(0, 6);
     position: relative;
     z-index: 1;
   }
+  .hero-copy {
+    container-type: inline-size;
+  }
+  /* Líneas fijas: ni la "respiración" (font-stretch) ni el cambio de fuente al cargar
+     cambian el número de líneas, así que el h1 no mueve lo que hay debajo (CLS). */
   .hero h1 {
-    font-size: var(--fs-hero);
+    /* "Cada pie tiene" mide 8,94em al 118 % de font-stretch: 10.7cqi deja un 4 % de margen. */
+    font-size: min(68px, 10.7cqi);
     line-height: 0.96;
     letter-spacing: -0.025em;
     margin-block: 18px 22px;
+  }
+  .hero h1 .line {
+    display: block;
+    white-space: nowrap;
   }
   .ctas {
     display: flex;
@@ -168,14 +186,19 @@ const latest = (await getPublishedArticles()).slice(0, 6);
   }
   @media (max-width: 980px) {
     .hero {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       min-height: 0;
     }
     .cards {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .cat-row {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 520px) {
+    .cat-row {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
   @media (prefers-reduced-motion: reduce) {

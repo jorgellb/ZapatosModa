@@ -16,3 +16,12 @@ it.each([
 ])('%s with %s → %s', (href, rel, out) => {
   expect(relForLink(href, H, rel as any)).toBe(out);
 });
+
+it.each([
+  [' https://marca.example/x'],
+  ['https:\\\\marca.example/x'],
+  ['http:marca.example/x'],
+  ['HTTPS://MARCA.EXAMPLE/x'],
+])('classifies %j as external like a browser does', (href) => {
+  expect(relForLink(href, H, 'sponsored')).toBe('sponsored');
+});

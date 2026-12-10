@@ -1,18 +1,35 @@
-import type { LinkRel } from './schema';
+import type { LinkRel } from './schema.ts';
 
-const isInternal = (href: string, siteHost: string): boolean => {
-  if (href.startsWith('#') || /^(mailto|tel):/i.test(href)) return true;
-  if (!/^(https?:)?\/\//i.test(href)) return true;
+export type HrefKind =
+  | { kind: 'internal'; path: string }
+  | { kind: 'external' }
+  | { kind: 'other' }
+  | { kind: 'invalid' };
+
+/**
+ * Clasifica un `href` igual que un navegador en una página de https://<siteHost><pageRoute>
+ * (WHATWG URL: quita espacios, acepta `https:\\x` y `http:x`, resuelve rutas relativas).
+ */
+export function classifyHref(href: string, siteHost: string, pageRoute = '/'): HrefKind {
+  let url: URL;
   try {
-    const host = new URL(href, `https://${siteHost}`).host.toLowerCase();
-    return host === siteHost || host === `www.${siteHost}`;
+    url = new URL(href, `https://${siteHost}${pageRoute}`);
   } catch {
-    return true;
+    return { kind: 'invalid' };
   }
-};
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return { kind: 'other' };
+  const host = url.host.toLowerCase();
+  if (host !== siteHost && host !== `www.${siteHost}`) return { kind: 'external' };
+  try {
+    return { kind: 'internal', path: decodeURI(url.pathname) };
+  } catch {
+    return { kind: 'invalid' };
+  }
+}
 
 /** `rel` que debe llevar un enlace del cuerpo de un artículo; `undefined` si no lleva ninguno. */
 export function relForLink(href: string, siteHost: string, linkRel?: LinkRel): string | undefined {
   if (!linkRel || linkRel === 'follow') return undefined;
-  return isInternal(href, siteHost) ? undefined : linkRel;
+  const { kind } = classifyHref(href, siteHost);
+  return kind === 'external' || kind === 'invalid' ? linkRel : undefined;
 }

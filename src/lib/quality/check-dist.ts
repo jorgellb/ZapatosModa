@@ -1,28 +1,8 @@
+import { classifyHref } from '../content/links.ts';
+
 const A_TAG = /<a\b[^>]*>/gi;
 const attr = (tag: string, name: string): string | undefined =>
   new RegExp(`\\s${name}=(["'])(.*?)\\1`, 'i').exec(tag)?.[2];
-
-const isExternal = (href: string, siteHost: string): boolean => {
-  if (!/^(https?:)?\/\//i.test(href)) return false;
-  const host = new URL(href, `https://${siteHost}`).host.toLowerCase();
-  return host !== siteHost && host !== `www.${siteHost}`;
-};
-
-/** Ruta interna a comprobar, o `null` si el enlace no apunta a una página o fichero de la web. */
-function internalPath(href: string, siteHost: string): string | null {
-  if (!href || href.startsWith('#') || /^(mailto|tel):/i.test(href)) return null;
-  let path: string;
-  if (/^(https?:)?\/\//i.test(href)) {
-    if (isExternal(href, siteHost)) return null;
-    path = new URL(href, `https://${siteHost}`).pathname;
-  } else if (href.startsWith('/')) {
-    path = href.split('#')[0].split('?')[0];
-  } else {
-    return null;
-  }
-  if (path.startsWith('/pagefind/')) return null;
-  return decodeURI(path);
-}
 
 /** Bloques `<div data-link-policy="sponsored|nofollow">…</div>`, respetando divs anidados. */
 function policyBlocks(html: string): { policy: string; content: string }[] {
@@ -54,8 +34,16 @@ export function checkDist(pages: Map<string, string>, files: Set<string>, siteHo
   const problems: string[] = [];
   for (const [route, html] of pages) {
     for (const tag of html.match(A_TAG) ?? []) {
-      const path = internalPath(attr(tag, 'href') ?? '', siteHost);
-      if (path === null || pages.has(path) || files.has(path)) continue;
+      const href = attr(tag, 'href');
+      if (href === undefined) continue;
+      const target = classifyHref(href, siteHost, route);
+      if (target.kind === 'invalid') {
+        problems.push(`${route}: enlace inválido: "${href}"`);
+        continue;
+      }
+      if (target.kind !== 'internal') continue;
+      const { path } = target;
+      if (path.startsWith('/pagefind/') || pages.has(path) || files.has(path)) continue;
       if (!path.endsWith('/') && pages.has(`${path}/`)) {
         problems.push(`${route}: "${path}" no termina en barra (usa "${path}/")`);
       } else {
@@ -66,7 +54,7 @@ export function checkDist(pages: Map<string, string>, files: Set<string>, siteHo
     for (const { policy, content } of policyBlocks(html)) {
       for (const tag of content.match(A_TAG) ?? []) {
         const href = attr(tag, 'href') ?? '';
-        if (!isExternal(href, siteHost)) continue;
+        if (classifyHref(href, siteHost, route).kind !== 'external') continue;
         const rel = (attr(tag, 'rel') ?? '').split(/\s+/);
         if (!rel.includes(policy)) problems.push(`${route}: enlace externo sin rel="${policy}" en contenido patrocinado: ${href}`);
       }

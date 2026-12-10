@@ -40,3 +40,21 @@ it('ignores anchors, mailto, pagefind and query strings', () => {
   ]);
   expect(checkDist(pages, new Set(), H)).toEqual([]);
 });
+it('flags browser-tolerated external hrefs without rel in sponsored bodies', () => {
+  const body =
+    '<div data-link-policy="sponsored"><a href=" https://marca.example/x">a</a><a href="https:\\\\marca.example/y">b</a><a href="http:marca.example/z">c</a></div>';
+  const out = checkDist(new Map([['/p/', page(body)]]), new Set(), H);
+  expect(out).toHaveLength(3);
+});
+it('resolves relative links against the page route', () => {
+  const pages = new Map([['/articulo/', page('<a href="tabla-de-tallas/">t</a><a href="../guias/">g</a>')], ['/guias/', page('')]]);
+  const out = checkDist(pages, new Set(), H);
+  expect(out).toHaveLength(1);
+  expect(out[0]).toMatch(/\/articulo\/tabla-de-tallas\//);
+});
+it('reports unparseable hrefs instead of crashing', () => {
+  const pages = new Map([['/p/', page('<a href="https://">x</a><a href="/a%zz/">y</a>')]]);
+  const out = checkDist(pages, new Set(), H);
+  expect(out).toHaveLength(2);
+  expect(out.join('\n')).toMatch(/inválido/);
+});

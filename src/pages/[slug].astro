@@ -1,0 +1,18 @@
+---
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+import { getPublishedArticles, type Article } from '../lib/content/queries';
+
+export async function getStaticPaths() {
+  const all = await getPublishedArticles();
+  return all.map((article) => ({ params: { slug: article.id }, props: { article, all } }));
+}
+
+interface Props {
+  article: Article;
+  all: Article[];
+}
+
+const { article, all } = Astro.props;
+---
+
+<ArticleLayout article={article} all={all} />

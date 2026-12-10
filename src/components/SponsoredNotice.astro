@@ -1,0 +1,30 @@
+---
+interface Props {
+  sponsor: string;
+  disclosure?: string;
+}
+const { sponsor, disclosure } = Astro.props;
+---
+
+<aside class="sponsored" aria-label="Aviso de contenido patrocinado">
+  <p class="eyebrow">Patrocinado</p>
+  <p>Contenido patrocinado por <strong>{sponsor}</strong>.{disclosure && ` ${disclosure}`}</p>
+</aside>
+
+<style>
+  .sponsored {
+    max-width: var(--measure);
+    margin-block: 28px 8px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 154, 213, 0.4);
+    background: rgba(255, 154, 213, 0.07);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+    color: #f1e3f5;
+  }
+  .sponsored .eyebrow {
+    color: var(--sponsored);
+    margin-bottom: 4px;
+  }
+</style>

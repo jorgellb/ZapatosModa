@@ -1,0 +1,138 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SponsoredNotice from '../components/SponsoredNotice.astro';
+import Faq from '../components/Faq.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { CATEGORIES, SITE } from '../config/site';
+import { formatDate } from '../lib/content/format';
+import { relatedTo, type Article } from '../lib/content/queries';
+import { articleLd, breadcrumbLd, faqLd } from '../lib/seo/jsonld';
+import '../styles/prose.css';
+
+interface Props {
+  article: Article;
+  all: Article[];
+}
+
+const { article, all } = Astro.props;
+const { data } = article;
+const author = await getEntry(data.author);
+if (!author) throw new Error(`Autor "${data.author.id}" no encontrado para el artículo "${article.id}"`);
+const category = CATEGORIES.find((c) => c.id === data.category)!;
+const { Content } = await render(article);
+const related = relatedTo(article, all);
+
+const url = `${SITE.url}/${article.id}/`;
+const authorUrl = `${SITE.url}/autor/${author.id}/`;
+const image = `/og/${article.id}.png`;
+const crumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: category.label, href: `/${category.id}/` },
+  { name: data.title, href: `/${article.id}/` },
+];
+const linkRel = data.sponsored?.linkRel;
+const jsonLd = [
+  articleLd({
+    url,
+    title: data.title,
+    description: data.description,
+    publishDate: data.publishDate,
+    updatedDate: data.updatedDate,
+    authorName: author.data.name,
+    authorUrl,
+    image: `${SITE.url}${image}`,
+  }),
+  breadcrumbLd(crumbs.map((c) => ({ name: c.name, url: `${SITE.url}${c.href}` }))),
+  faqLd(data.faq),
+].filter((x): x is object => x !== null);
+---
+
+<BaseLayout meta={{ title: data.title, description: data.description, path: `/${article.id}/`, image, type: 'article' }} jsonLd={jsonLd}>
+  <article class="container article">
+    <Breadcrumbs items={crumbs} />
+    <header>
+      <p class:list={['eyebrow', { spon: data.sponsored }]}>{data.sponsored ? 'Patrocinado' : category.label}</p>
+      <h1>{data.title}</h1>
+      <p class="byline">
+        Por <a href={`/autor/${author.id}/`}>{author.data.name}</a>
+        <span aria-hidden="true">·</span>
+        <time datetime={data.publishDate.toISOString()}>{formatDate(data.publishDate)}</time>
+        {
+          data.updatedDate && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                Actualizado el <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate)}</time>
+              </span>
+            </>
+          )
+        }
+      </p>
+    </header>
+    {data.sponsored && <SponsoredNotice sponsor={data.sponsored.sponsor} disclosure={data.sponsored.disclosure} />}
+    <div class="prose" data-pagefind-body data-link-policy={linkRel ?? 'none'}>
+      <Content />
+    </div>
+    {data.faq.length > 0 && <Faq faq={data.faq} />}
+  </article>
+  {
+    related.length > 0 && (
+      <section class="container related" aria-labelledby="sigue-leyendo">
+        <h2 id="sigue-leyendo">Sigue leyendo</h2>
+        <div class="cards">
+          {related.map((r) => (
+            <ArticleCard article={r} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .article {
+    padding-top: 40px;
+  }
+  .article header {
+    max-width: var(--measure);
+    margin-block: 28px 32px;
+  }
+  .article .eyebrow.spon {
+    color: var(--sponsored);
+  }
+  .article h1 {
+    margin-top: 14px;
+  }
+  .byline {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--mute);
+  }
+  .byline a {
+    color: var(--star);
+    text-decoration-color: var(--gold);
+    text-underline-offset: 4px;
+  }
+  .related {
+    margin-top: 96px;
+  }
+  .related h2 {
+    margin-bottom: 24px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 860px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

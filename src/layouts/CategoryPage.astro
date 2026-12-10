@@ -1,0 +1,83 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { CATEGORIES, SITE, type CategoryId } from '../config/site';
+import { getPublishedArticles } from '../lib/content/queries';
+import { breadcrumbLd } from '../lib/seo/jsonld';
+
+interface Props {
+  id: CategoryId;
+}
+
+const { id } = Astro.props;
+const category = CATEGORIES.find((c) => c.id === id)!;
+const articles = (await getPublishedArticles()).filter((a) => a.data.category === id);
+const crumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: category.label, href: `/${id}/` },
+];
+---
+
+<BaseLayout
+  meta={{ title: category.label, description: category.description, path: `/${id}/` }}
+  jsonLd={[breadcrumbLd(crumbs.map((c) => ({ name: c.name, url: `${SITE.url}${c.href}` })))]}
+>
+  <section class="container category">
+    <Breadcrumbs items={crumbs} />
+    <header>
+      <p class="eyebrow">Sección</p>
+      <h1>{category.label}</h1>
+      <p class="lead">{category.description}</p>
+    </header>
+    {
+      articles.length > 0 ? (
+        <div class="cards">
+          {articles.map((a) => (
+            <ArticleCard article={a} />
+          ))}
+        </div>
+      ) : (
+        <div class="empty">
+          <p>Estamos preparando las primeras guías de esta sección.</p>
+          <a class="btn ghost" href="/">
+            Volver a la portada
+          </a>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .category {
+    padding-top: 40px;
+  }
+  .category header {
+    margin-block: 28px 48px;
+  }
+  .category h1 {
+    margin-block: 14px 16px;
+    font-size: var(--fs-hero);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    border: 1px dashed var(--line);
+    border-radius: 24px;
+    color: var(--mute);
+  }
+  @media (max-width: 860px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

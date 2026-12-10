@@ -1,0 +1,113 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SITE } from '../../config/site';
+import { getPublishedArticles } from '../../lib/content/queries';
+import { personLd } from '../../lib/seo/jsonld';
+
+export async function getStaticPaths() {
+  const authors = await getCollection('autores');
+  return authors.map((author) => ({ params: { slug: author.id }, props: { author } }));
+}
+
+interface Props {
+  author: CollectionEntry<'autores'>;
+}
+
+const { author } = Astro.props;
+const { data } = author;
+const articles = (await getPublishedArticles()).filter((a) => a.data.author.id === author.id);
+const path = `/autor/${author.id}/`;
+---
+
+<BaseLayout
+  meta={{ title: data.name, description: data.bio.slice(0, 160), path }}
+  jsonLd={[personLd({ name: data.name, url: `${SITE.url}${path}`, description: data.bio, image: `${SITE.url}${data.avatar}`, sameAs: data.links.map((l) => l.url) })]}
+>
+  <section class="container author">
+    <header>
+      <img src={data.avatar} alt="" width="120" height="120" />
+      <div>
+        <p class="eyebrow">{data.role}</p>
+        <h1>{data.name}</h1>
+      </div>
+    </header>
+    <p class="bio">{data.bio}</p>
+    {
+      data.links.length > 0 && (
+        <ul class="links">
+          {data.links.map((l) => (
+            <li>
+              <a href={l.url} rel="me">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <h2>Artículos</h2>
+    {
+      articles.length > 0 ? (
+        <div class="cards">
+          {articles.map((a) => (
+            <ArticleCard article={a} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">Todavía no hay artículos publicados con esta firma.</p>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .author {
+    padding-top: 56px;
+  }
+  .author header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .author img {
+    border-radius: 50%;
+    border: 1px solid var(--line);
+  }
+  .author h1 {
+    margin-top: 10px;
+  }
+  .bio {
+    max-width: var(--measure);
+    margin-top: 28px;
+    color: #e6defa;
+  }
+  .links {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    padding: 0;
+    margin-top: 18px;
+  }
+  .author h2 {
+    margin-block: 64px 24px;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .empty {
+    color: var(--mute);
+  }
+  @media (max-width: 860px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .author header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

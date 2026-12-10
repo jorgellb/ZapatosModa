@@ -1,0 +1,9 @@
+.superpowers/
+.remember/
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+.dev.vars

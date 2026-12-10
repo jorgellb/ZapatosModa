@@ -1,0 +1,172 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,50..150,100..900;1,50..150,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap">
+
+<style>
+  .option .content { min-width: 0; }
+  .options .tp { --night:#160C29; --star:#F4EEFF; --mute:#B7A9D6; --gold:#F2C46D; --line:rgba(244,238,255,.14);
+    position: relative; margin-top: 14px; border-radius: 18px; overflow: hidden; color: var(--star); cursor: default;
+    background: radial-gradient(520px 340px at 80% 30%, rgba(182,156,255,.30), transparent 70%), radial-gradient(420px 300px at 95% 75%, rgba(255,154,213,.16), transparent 70%), var(--night); }
+  .options .tp * { box-sizing: border-box; margin: 0; }
+  .options .tp .tp-hero { display: grid; grid-template-columns: 1.3fr .7fr; gap: 24px; align-items: center; padding: 46px 46px 30px; }
+  .options .tp .tp-sky { width: 100%; height: auto; overflow: visible; }
+  #tpShoe .glow { fill: url(#tpIris); opacity: .5; filter: url(#tpSoft); }
+  #tpShoe .thread { fill: none; stroke: #F2C46D; stroke-width: 1.6; stroke-linejoin: round; }
+  #tpShoe .fine { fill: none; stroke: #F2C46D; stroke-width: 1; opacity: .6; }
+  #tpShoe circle { fill: #FFF6DA; }
+  .options .tp .tp-ctas { display: flex; gap: 10px; margin-top: 26px; }
+  .options .tp .tp-btn { padding: 13px 20px; border-radius: 999px; background: var(--star); color: var(--night); font-size: 15px; }
+  .options .tp .tp-btn.ghost { background: transparent; color: var(--star); border: 1px solid var(--line); }
+  .options .tp .tp-row { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 28px; padding: 26px 46px 40px; border-top: 1px solid var(--line); align-items: start; }
+  .options .tp .tp-card { border: 1px solid var(--line); border-radius: 20px; padding: 20px 20px 18px; background: rgba(22,12,41,.5); }
+  .options .tp .tp-label { display: block; color: var(--mute); margin-bottom: 10px; }
+
+  /* ---------- A · Pasarela: Bodoni Moda + Schibsted Grotesk + DM Mono ---------- */
+  .options .tp.tpA { font-family: 'Schibsted Grotesk', sans-serif; }
+  .options .tp.tpA .eb { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+  .options .tp.tpA .tp-label { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+  .options .tp.tpA h1 { font-family: 'Bodoni Moda', serif; font-variation-settings: 'opsz' 30; font-weight: 600; font-size: 74px; line-height: .98; letter-spacing: -.028em; margin: 18px 0 20px; }
+  .options .tp.tpA h1 em, .options .tp.tpA h2 em { font-style: italic; font-weight: 400; color: var(--gold); }
+  .options .tp.tpA p.lead { font-size: 18px; line-height: 1.6; color: var(--mute); max-width: 44ch; }
+  .options .tp.tpA .tp-btn { font-weight: 600; }
+  .options .tp.tpA h2 { font-family: 'Bodoni Moda', serif; font-variation-settings: 'opsz' 26; font-weight: 600; font-size: 38px; line-height: 1.04; letter-spacing: -.02em; }
+  .options .tp.tpA h3 { font-family: 'Bodoni Moda', serif; font-variation-settings: 'opsz' 20; font-weight: 600; font-size: 24px; line-height: 1.14; margin: 10px 0 12px; color: var(--star); }
+  .options .tp.tpA .meta { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .1em; color: var(--mute); }
+  .options .tp.tpA .tp-card .eb { font-size: 11px; color: #FF9AD5; }
+  .options .tp.tpA p.body { font-size: 17px; line-height: 1.7; color: rgba(244,238,255,.86); }
+
+  /* ---------- B · Holograma: Anybody (variable, animada) + Geist + Geist Mono ---------- */
+  .options .tp.tpB { font-family: 'Geist', sans-serif; }
+  .options .tp.tpB .eb { font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .options .tp.tpB .tp-label { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+  .options .tp.tpB h1 { font-family: 'Anybody', sans-serif; font-weight: 750; font-size: 68px; line-height: .96; letter-spacing: -.025em; margin: 18px 0 20px; font-variation-settings: 'wdth' 108; animation: tpBreath 7s ease-in-out infinite alternate; }
+  .options .tp.tpB h1 em { font-style: italic; font-weight: 650;
+    background: linear-gradient(100deg, #7EE0FF 0%, #B69CFF 30%, #FF9AD5 55%, #FFD27A 75%, #7EE0FF 100%); background-size: 220% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; animation: tpShimmer 6s linear infinite; }
+  .options .tp.tpB p.lead { font-size: 18px; line-height: 1.6; color: var(--mute); max-width: 44ch; }
+  .options .tp.tpB .tp-btn { font-weight: 600; }
+  .options .tp.tpB h2 { font-family: 'Anybody', sans-serif; font-weight: 700; font-variation-settings: 'wdth' 110; font-size: 36px; line-height: 1.02; letter-spacing: -.02em; }
+  .options .tp.tpB h2 em { font-style: italic; color: var(--gold); }
+  .options .tp.tpB h3 { font-family: 'Anybody', sans-serif; font-weight: 650; font-variation-settings: 'wdth' 100; font-size: 22px; line-height: 1.15; margin: 10px 0 12px; color: var(--star); }
+  .options .tp.tpB .meta { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .08em; color: var(--mute); }
+  .options .tp.tpB .tp-card .eb { font-size: 11px; color: #FF9AD5; }
+  .options .tp.tpB p.body { font-size: 17px; line-height: 1.7; color: rgba(244,238,255,.86); }
+  @keyframes tpBreath { from { font-variation-settings: 'wdth' 100; } to { font-variation-settings: 'wdth' 118; } }
+  @keyframes tpShimmer { from { background-position: 0% 0; } to { background-position: 220% 0; } }
+
+  /* ---------- C · Susurro: Newsreader + Geist + Geist Mono ---------- */
+  .options .tp.tpC { font-family: 'Geist', sans-serif; }
+  .options .tp.tpC .eb { font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .options .tp.tpC .tp-label { font-family: 'Geist Mono', monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+  .options .tp.tpC h1 { font-family: 'Newsreader', serif; font-optical-sizing: auto; font-weight: 300; font-size: 80px; line-height: .98; letter-spacing: -.035em; margin: 18px 0 20px; }
+  .options .tp.tpC h1 em, .options .tp.tpC h2 em { font-style: italic; font-weight: 300; color: var(--gold); }
+  .options .tp.tpC p.lead { font-size: 18px; line-height: 1.6; color: var(--mute); max-width: 44ch; }
+  .options .tp.tpC .tp-btn { font-weight: 500; }
+  .options .tp.tpC h2 { font-family: 'Newsreader', serif; font-optical-sizing: auto; font-weight: 300; font-size: 42px; line-height: 1.02; letter-spacing: -.03em; }
+  .options .tp.tpC h3 { font-family: 'Newsreader', serif; font-optical-sizing: auto; font-weight: 400; font-size: 25px; line-height: 1.12; letter-spacing: -.01em; margin: 10px 0 12px; color: var(--star); }
+  .options .tp.tpC .meta { font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .08em; color: var(--mute); }
+  .options .tp.tpC .tp-card .eb { font-size: 11px; color: #FF9AD5; }
+  .options .tp.tpC p.body { font-family: 'Newsreader', serif; font-optical-sizing: auto; font-size: 19px; line-height: 1.6; color: rgba(244,238,255,.88); }
+
+  @media (max-width: 1000px) {
+    .options .tp .tp-hero, .options .tp .tp-row { grid-template-columns: 1fr; }
+    .options .tp.tpA h1, .options .tp.tpB h1, .options .tp.tpC h1 { font-size: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .options .tp.tpB h1, .options .tp.tpB h1 em { animation: none; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="tpIris" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7EE0FF"/><stop offset=".35" stop-color="#B69CFF"/><stop offset=".7" stop-color="#FF9AD5"/><stop offset="1" stop-color="#FFD27A"/></linearGradient>
+    <filter id="tpSoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+    <g id="tpShoe">
+      <path class="glow" d="M80,318 L78,292 L112,262 L176,242 L226,218 L296,178 L330,160 L352,182 L410,166 L452,200 L462,262 L452,318 L300,326 L160,326 Z"/>
+      <path class="thread" d="M80,318 L78,292 L112,262 L176,242 L226,218 L296,178 L330,160 L352,182 L410,166 L452,200 L462,262 L452,318 L300,326 L160,326 Z"/>
+      <path class="fine" d="M84,300 L458,292 M232,236 L252,210 M262,222 L282,196 M292,206 L312,182"/>
+      <circle cx="80" cy="318" r="3.2"/><circle cx="78" cy="292" r="2.2"/><circle cx="112" cy="262" r="2.2"/><circle cx="176" cy="242" r="2.2"/><circle cx="226" cy="218" r="3.2"/><circle cx="296" cy="178" r="2.2"/><circle cx="330" cy="160" r="2.2"/><circle cx="352" cy="182" r="2.2"/><circle cx="410" cy="166" r="3.2"/><circle cx="452" cy="200" r="2.2"/><circle cx="462" cy="262" r="2.2"/><circle cx="452" cy="318" r="2.2"/><circle cx="300" cy="326" r="3.2"/><circle cx="160" cy="326" r="2.2"/>
+    </g>
+  </defs>
+</svg>
+
+<h2>Tipografía para el "Universo del calzado"</h2>
+<p class="subtitle">Misma portada, tres combinaciones de letra. Fíjate en el titular, pero también en el texto de artículo (abajo a la derecha): es lo que más se leerá. Haz clic en tu favorita o dime en el terminal qué mezclarías.</p>
+
+<div class="options">
+
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Pasarela · Bodoni Moda + Schibsted Grotesk</h3>
+      <p>Titulares de revista de moda (alto contraste, cursivas finas) con un texto moderno y muy legible. La más "Vogue": elegante y con autoridad.</p>
+      <div class="tp tpA">
+        <div class="tp-hero">
+          <div>
+            <p class="eb">El universo del calzado</p>
+            <h1>Cada pie tiene <em>su zapato.</em> Vamos a encontrarlo.</h1>
+            <p class="lead">Talla, pisada, ocasión y color. Te guiamos paso a paso y te contamos la moda del calzado sin tecnicismos.</p>
+            <div class="tp-ctas"><span class="tp-btn">Empezar en 5 pasos</span><span class="tp-btn ghost">Descubrir mis colores</span></div>
+          </div>
+          <svg class="tp-sky" viewBox="60 140 420 200"><use href="#tpShoe"/></svg>
+        </div>
+        <div class="tp-row">
+          <div><span class="tp-label">Título de sección</span><h2>5 pasos para elegir <em>el mejor calzado</em></h2></div>
+          <div class="tp-card"><p class="eb">Patrocinado</p><h3>Botines para lluvia que no parecen botas de agua</h3><p class="meta">CONTENIDO DE MARCA · 5 MIN</p></div>
+          <div><span class="tp-label">Texto de artículo</span><p class="body">Un buen zapato se elige por la tarde, cuando el pie está algo más hinchado. Deja un dedo de holgura en la puntera y aprieta el contrafuerte: si cede, el talón bailará al caminar.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Holograma · Anybody + Geist</h3>
+      <p>Letra variable que "respira" (se ensancha y estrecha despacio) y un brillo holográfico en la palabra clave. La más tecnológica y mágica; texto Geist, muy limpio.</p>
+      <div class="tp tpB">
+        <div class="tp-hero">
+          <div>
+            <p class="eb">El universo del calzado</p>
+            <h1>Cada pie tiene <em>su zapato.</em> Vamos a encontrarlo.</h1>
+            <p class="lead">Talla, pisada, ocasión y color. Te guiamos paso a paso y te contamos la moda del calzado sin tecnicismos.</p>
+            <div class="tp-ctas"><span class="tp-btn">Empezar en 5 pasos</span><span class="tp-btn ghost">Descubrir mis colores</span></div>
+          </div>
+          <svg class="tp-sky" viewBox="60 140 420 200"><use href="#tpShoe"/></svg>
+        </div>
+        <div class="tp-row">
+          <div><span class="tp-label">Título de sección</span><h2>5 pasos para elegir <em>el mejor calzado</em></h2></div>
+          <div class="tp-card"><p class="eb">Patrocinado</p><h3>Botines para lluvia que no parecen botas de agua</h3><p class="meta">CONTENIDO DE MARCA · 5 MIN</p></div>
+          <div><span class="tp-label">Texto de artículo</span><p class="body">Un buen zapato se elige por la tarde, cuando el pie está algo más hinchado. Deja un dedo de holgura en la puntera y aprieta el contrafuerte: si cede, el talón bailará al caminar.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Susurro · Newsreader + Geist</h3>
+      <p>Serifa fina y moderna, muy ligera en grande, y también para leer los artículos. La más refinada y tranquila; la magia la ponen las animaciones, no la letra.</p>
+      <div class="tp tpC">
+        <div class="tp-hero">
+          <div>
+            <p class="eb">El universo del calzado</p>
+            <h1>Cada pie tiene <em>su zapato.</em> Vamos a encontrarlo.</h1>
+            <p class="lead">Talla, pisada, ocasión y color. Te guiamos paso a paso y te contamos la moda del calzado sin tecnicismos.</p>
+            <div class="tp-ctas"><span class="tp-btn">Empezar en 5 pasos</span><span class="tp-btn ghost">Descubrir mis colores</span></div>
+          </div>
+          <svg class="tp-sky" viewBox="60 140 420 200"><use href="#tpShoe"/></svg>
+        </div>
+        <div class="tp-row">
+          <div><span class="tp-label">Título de sección</span><h2>5 pasos para elegir <em>el mejor calzado</em></h2></div>
+          <div class="tp-card"><p class="eb">Patrocinado</p><h3>Botines para lluvia que no parecen botas de agua</h3><p class="meta">CONTENIDO DE MARCA · 5 MIN</p></div>
+          <div><span class="tp-label">Texto de artículo</span><p class="body">Un buen zapato se elige por la tarde, cuando el pie está algo más hinchado. Deja un dedo de holgura en la puntera y aprieta el contrafuerte: si cede, el talón bailará al caminar.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

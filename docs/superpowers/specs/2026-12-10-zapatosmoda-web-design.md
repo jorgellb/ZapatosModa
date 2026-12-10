@@ -21,7 +21,7 @@ De ahí salen las cuatro tareas de la web:
 - **Atraer tráfico SEO** con contenido útil y bien estructurado.
 - **Atraer enlaces de forma natural** con herramientas que otros sitios enlacen sin pedirlo (conversor de tallas, rueda de colorimetría, test de pisada).
 - **Parecer un medio serio**, no una granja de enlaces: autores reales, política editorial, diseño cuidado y categorías claras.
-- **Vender y publicar patrocinados rápido**, con una página de publicidad, un formulario y la publicación en horas.
+- **Vender y publicar patrocinados rápido**, con presencia en marketplaces (Publisuites…), una página de publicidad con email de contacto y la publicación en horas.
 
 **Cómo se mide el éxito.** Crece el tráfico orgánico, aparecen dominios que enlazan y llegan consultas de anunciantes. En lo técnico: Core Web Vitals en verde, todas las páginas indexables indexadas y ningún error de rastreo.
 
@@ -87,8 +87,8 @@ De ahí salen las cuatro tareas de la web:
 - Susurro (Newsreader + Geist): descartada.
 
 ### Despliegue (decisión de Claude; el dueño puede cambiarla)
-- **Cloudflare Workers con Static Assets, con Workers Builds conectado a GitHub: elegido.** Es lo que Cloudflare recomienda hoy para proyectos nuevos. Ofrece lo mismo gratis (CDN, dominios, despliegues de vista previa por rama) y permite añadir en el mismo proyecto el pequeño endpoint del formulario de publicidad.
-- Cloudflare Pages: es lo que el dueño pidió al principio y lo que usa en sus otros proyectos. Para un sitio estático es igual de válido. Si el dueño lo prefiere, se usa Pages y el formulario va como Pages Function.
+- **Cloudflare Workers con Static Assets, con Workers Builds conectado a GitHub: elegido.** Es lo que Cloudflare recomienda hoy para proyectos nuevos. Ofrece lo mismo gratis (CDN, dominios, despliegues de vista previa por rama) y, si algún día hace falta, permite añadir un endpoint (por ejemplo, un formulario) en el mismo proyecto.
+- Cloudflare Pages: es lo que el dueño pidió al principio y lo que usa en sus otros proyectos. Para un sitio estático es igual de válido. Si el dueño lo prefiere, se usa Pages.
 
 ## 5. Decisiones del dueño (resumen)
 1. Negocio: artículos patrocinados.

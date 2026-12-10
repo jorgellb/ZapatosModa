@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zapatosmoda",
+  // Fecha soportada por el workerd instalado (1.20261208.x).
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": true,
+  // Web 100 % estática: sin "main", Cloudflare sirve dist/ directamente.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

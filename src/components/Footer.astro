@@ -1,0 +1,93 @@
+---
+import { CATEGORIES, SITE } from '../config/site';
+import Logo from './Logo.astro';
+
+const about = [
+  { href: '/sobre-nosotros/', label: 'Sobre nosotros' },
+  { href: '/politica-editorial/', label: 'Política editorial' },
+  { href: '/publicidad/', label: 'Publicidad' },
+  { href: '/contacto/', label: 'Contacto' },
+];
+const legal = [
+  { href: '/aviso-legal/', label: 'Aviso legal' },
+  { href: '/privacidad/', label: 'Privacidad' },
+  { href: '/cookies/', label: 'Cookies' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="brand">
+      <Logo size={22} />
+      <p>{SITE.description}</p>
+    </div>
+    <nav aria-label="Secciones">
+      <p class="eyebrow">Secciones</p>
+      <ul>{CATEGORIES.map((c) => <li><a href={`/${c.id}/`}>{c.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="ZapatosModa">
+      <p class="eyebrow">ZapatosModa</p>
+      <ul>{about.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Legal">
+      <p class="eyebrow">Legal</p>
+      <ul>{legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="container bottom">
+    <p>© 2026 ZapatosModa</p>
+    <p><a href="/rss.xml">RSS</a></p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 120px;
+    border-top: 1px solid var(--line);
+    background: linear-gradient(180deg, transparent, rgba(31, 18, 56, 0.7));
+    font-size: var(--fs-small);
+    color: var(--mute);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+    gap: 40px;
+    padding-block: 56px 40px;
+  }
+  .brand p {
+    margin-top: 16px;
+    max-width: 34ch;
+    line-height: 1.6;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 14px;
+  }
+  li + li {
+    margin-top: 6px;
+  }
+  a {
+    text-decoration: none;
+    color: var(--mute);
+  }
+  a:hover {
+    color: var(--star);
+  }
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 18px 28px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .brand {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

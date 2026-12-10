@@ -1,0 +1,160 @@
+---
+import { CATEGORIES } from '../config/site';
+import Logo from './Logo.astro';
+
+const current = Astro.url.pathname;
+const links = CATEGORIES.map((c) => ({ href: `/${c.id}/`, label: c.label }));
+const isCurrent = (href: string) => current === href || current.startsWith(href);
+---
+
+<header class="site-header container">
+  <Logo />
+  <nav aria-label="Secciones" class="nav-desktop">
+    <ul>
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <a href="/buscar/" class="search-pill" aria-current={isCurrent('/buscar/') ? 'page' : undefined}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"></circle><path d="M13 13l4 4"></path></svg>
+    <span>Buscar zapato, marca o duda…</span>
+  </a>
+  <details class="nav-mobile">
+    <summary aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </summary>
+    <nav aria-label="Secciones (móvil)">
+      <ul>
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))
+        }
+        <li><a href="/buscar/">Buscar</a></li>
+      </ul>
+    </nav>
+  </details>
+</header>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    padding-block: 22px;
+  }
+  .nav-desktop ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+    padding: 0;
+    font-size: var(--fs-small);
+  }
+  .nav-desktop a,
+  .nav-mobile a {
+    color: var(--mute);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .nav-desktop a:hover,
+  .nav-desktop a[aria-current='page'] {
+    color: var(--star);
+  }
+  .nav-desktop a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 6px;
+  }
+  .search-pill {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 240px;
+    padding: 9px 16px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--mute);
+    text-decoration: none;
+    transition: border-color 0.2s ease;
+  }
+  .search-pill:hover {
+    border-color: var(--mute);
+  }
+  .search-pill svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .nav-mobile {
+    display: none;
+    position: relative;
+  }
+  .nav-mobile summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    gap: 5px;
+    padding: 10px;
+  }
+  .nav-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .nav-mobile summary span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--star);
+  }
+  .nav-mobile nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 220px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--velvet);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  }
+  .nav-mobile ul {
+    list-style: none;
+    padding: 0;
+  }
+  .nav-mobile li a {
+    display: block;
+    padding: 8px 0;
+    font-size: 17px;
+  }
+  @media (max-width: 980px) {
+    .nav-desktop {
+      display: none;
+    }
+  }
+  @media (max-width: 720px) {
+    .search-pill {
+      display: none;
+    }
+    .nav-mobile {
+      display: block;
+      margin-left: auto;
+    }
+  }
+</style>

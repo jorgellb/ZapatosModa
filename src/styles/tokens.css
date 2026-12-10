@@ -1,0 +1,41 @@
+:root {
+  /* Paleta (spec 6.1) */
+  --night: #160c29;
+  --velvet: #1f1238;
+  --plum: #2b1846;
+  --star: #f4eeff;
+  --mute: #b7a9d6;
+  --gold: #f2c46d;
+  --iris-1: #7ee0ff;
+  --iris-2: #b69cff;
+  --iris-3: #ff9ad5;
+  --iris-4: #ffd27a;
+  --line: rgba(244, 238, 255, 0.14);
+  --sponsored: #ff9ad5;
+  --iris: linear-gradient(100deg, var(--iris-1) 0%, var(--iris-2) 30%, var(--iris-3) 55%, var(--iris-4) 75%, var(--iris-1) 100%);
+
+  /* Tipografía (opción B · Holograma) */
+  --font-display: 'Anybody Variable', system-ui, sans-serif;
+  --font-body: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --fs-hero: clamp(44px, 7vw, 68px);
+  --fs-h1: clamp(36px, 5vw, 52px);
+  --fs-h2: clamp(28px, 3.6vw, 40px);
+  --fs-h3: 22px;
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --fs-eyebrow: 12px;
+
+  --measure: 68ch;
+  --container: 1200px;
+  --gutter: 48px;
+  --radius: 18px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 20px;
+    --fs-body: 17px;
+  }
+}

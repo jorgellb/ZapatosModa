@@ -1,4 +1,11 @@
 ---
-import { SITE } from "../config/site";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
 ---
-<html lang="es"><head><meta charset="utf-8"><title>{SITE.name}</title></head><body><h1>ZapatosModa</h1></body></html>
+
+<BaseLayout meta={{ title: 'ZapatosModa — El universo del calzado', description: SITE.description, path: '/' }}>
+  <section class="container" style="padding-block:80px">
+    <p class="eyebrow">El universo del calzado</p>
+    <h1 class="breathe">Cada pie tiene <span class="holo">su zapato.</span></h1>
+  </section>
+</BaseLayout>

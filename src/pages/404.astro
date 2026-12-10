@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout meta={{ title: 'Página no encontrada', description: 'La página que buscas no existe o ha cambiado de sitio. Vuelve a la portada o usa el buscador.', path: '/404.html', noindex: true }}>
+  <section class="container lost">
+    <p class="eyebrow">Error 404</p>
+    <h1>Este zapato no está en <span class="holo">la caja.</span></h1>
+    <p class="lead">La página que buscas no existe o ha cambiado de sitio. Puedes volver a la portada o buscar lo que necesitas.</p>
+    <div class="ctas">
+      <a class="btn" href="/">Ir a la portada</a>
+      <a class="btn ghost" href="/buscar/">Buscar en la web</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lost {
+    padding-block: 96px 40px;
+  }
+  .lost h1 {
+    margin-block: 18px 22px;
+    font-size: var(--fs-hero);
+    max-width: 14ch;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+</style>

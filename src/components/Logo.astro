@@ -1,0 +1,45 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 24 } = Astro.props;
+---
+
+<a href="/" class="logo" style={`--logo-size:${size}px`} aria-label="ZapatosModa, ir a la portada">
+  <svg viewBox="-10 -10 20 20" aria-hidden="true">
+    <path d="M0,-9 C1,-2 2,-1 9,0 C2,1 1,2 0,9 C-1,2 -2,1 -9,0 C-2,-1 -1,-2 0,-9Z" fill="#F2C46D"></path>
+  </svg>
+  <span>zapatos<em>moda</em></span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-size: var(--logo-size);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--star);
+    white-space: nowrap;
+  }
+  .logo em {
+    font-style: italic;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .logo svg {
+    width: calc(var(--logo-size) * 0.66);
+    height: calc(var(--logo-size) * 0.66);
+    animation: logo-spin 9s linear infinite;
+  }
+  @keyframes logo-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

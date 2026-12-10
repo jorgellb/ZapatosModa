@@ -54,7 +54,8 @@ De ahí salen las cuatro tareas de la web:
 ## 3. Restricciones
 
 - **Hosting en Cloudflare, plan gratuito.** El dominio `zapatosmoda.org` ya está en la cuenta del dueño (zona activa). La cuenta tiene otros 4 proyectos en Pages conectados a GitHub.
-- **DNS actual roto.** Los registros A/AAAA del dominio apuntan a IPs del propio Cloudflare y la web da error 1000 ("DNS points to prohibited IP"). Se sustituyen al conectar el dominio y no se pierde nada.
+- **DNS actual roto.** Los registros A/AAAA del dominio apuntan a IPs del propio Cloudflare y la web da error 1000 ("DNS points to prohibited IP"). Se sustituyen al conectar el dominio.
+- **El dominio tuvo antes una web de moda y calzado** (respuesta del dueño). Hay que recuperar sus URLs antiguas (sección 6.9b).
 - **Repositorio:** `github.com/jorgellb/ZapatosModa`, vacío.
 - **Publicación:** archivos en Git. Los artículos los redacta Claude, o el dueño con ayuda de Claude, y se publican al hacer push a `main`.
 - **Coste:** cero en infraestructura.
@@ -170,9 +171,16 @@ Notas:
 - Los patrocinados aparecen en listados, sitemap y RSS como cualquier artículo, siempre con su etiqueta.
 
 **Autor:** `name`, `slug`, `bio`, `photo`, `role` y especialidad, `links[]` (redes o web).
+- **Firma de los artículos: Dolores Martínez** (respuesta del dueño), con página `/autor/dolores-martinez/`.
+- **Regla de honestidad (decisión de Claude).** Si Dolores Martínez es una persona real que acepta firmar, se usan su foto y su bio reales. Si es un seudónimo, el avatar es ilustrado (no una cara generada que parezca real) y la bio no inventa titulaciones, años de experiencia ni cargos.
+- **Uso de IA (decisión de Claude):** la Política editorial explica que los artículos se redactan con ayuda de IA y los revisa y firma la persona autora.
+- **Patrocinados escritos por el anunciante:** se publican con la firma "Redacción ZapatosModa" (un autor genérico del sitio) y el aviso "Patrocinado por X", sin atribuirlos a Dolores Martínez. (Decisión de Claude.)
 
 **Datos**
-- `sizes/`: tabla genérica EU↔US↔UK↔cm por género (hombre, mujer, niño). Más tablas por marca **solo cuando estén verificadas** contra la guía oficial de la marca, guardando la URL fuente y la fecha. No se inventan datos por marca.
+- `sizes/`: tabla genérica EU↔US↔UK↔cm por género (hombre, mujer, niño). Más tablas por marca **solo cuando estén verificadas** contra la guía oficial de la marca, guardando la URL fuente y la fecha. No se inventan datos por marca. **Decisión de Claude para v1:**
+  - Se lanza con la tabla genérica y un puñado de marcas grandes cuya guía oficial sea pública (unas 5–8, por ejemplo marcas deportivas y urbanas populares en España).
+  - Las notas de horma ("viene estrecha") solo aparecen si la propia marca lo dice en su guía, citando la fuente. No se inventan valoraciones de horma.
+  - El texto de la interfaz no promete "tu talla en cada marca", sino "en las marcas que tenemos verificadas", con la lista visible.
 - `colors/`: los 12 tonos de la rueda (nombre en español y matiz), los neutros y las paletas de las 4 estaciones con sus recomendaciones de calzado.
 - `steps/`: los 5 pasos (título, texto y destino).
 
@@ -195,6 +203,7 @@ Cada herramienta es una isla interactiva (Preact) dentro de una página estátic
    - Cuestionario corto: desgaste de la suela, test de la huella mojada, molestias y uso.
    - Resultado: pisada neutra, pronadora o supinadora (orientativo), con el tipo de zapato y de plantilla y enlaces a guías.
    - Aviso visible: orientativo, no sustituye a un estudio biomecánico ni a un podólogo.
+   - En v1 no hay revisión por un profesional sanitario (decisión de Claude). Por eso no se afirma "revisado por podólogo". Si más adelante colabora uno, se añade el campo `reviewedBy` y su ficha.
 
 4. **Página pilar `/pasos/`.** El recorrido de huellas con los 5 pasos (medir, pisada, uso, colores y horma/material). Cada paso lleva a su herramienta o guía. Es el centro del enlazado interno.
 
@@ -224,29 +233,46 @@ Por orden, según la maqueta:
 - Rendimiento: Lighthouse móvil ≥ 95 en todas las categorías, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Imágenes en AVIF/WebP con dimensiones explícitas.
 - Búsqueda interna con **Pagefind** (índice estático en la compilación, sin servidor).
 - Analítica con **Cloudflare Web Analytics**: sin cookies, así que no hace falta banner.
+- **Google Search Console** (verificación por DNS, sin cookies) desde el primer día, y también Bing Webmaster Tools. Sirven para ver la indexación y para demostrar el tráfico orgánico a los compradores de patrocinados.
+- Si algún marketplace de enlaces exige más adelante acceso a Google Analytics, se añadirá GA4 con un banner de consentimiento y se actualizarán Privacidad y Cookies. No se hace en v1. (Decisión de Claude.)
 
 ### 6.7 Negocio: página "Publicidad"
 - Kit de medios: de qué trata la web, audiencia, temáticas y formatos (artículo patrocinado, mención en artículo, herramienta patrocinada en el futuro).
 - Política de enlaces explicada con claridad: por defecto `rel="sponsored"`.
 - **Sin tarifas publicadas en v1:** "Pide tarifas". (Decisión de Claude; el dueño puede pedir precios fijos.)
-- **Formulario:** nombre, empresa, email, web, tipo de colaboración y mensaje.
-  - Protección con Cloudflare Turnstile.
-  - Lo recibe un endpoint en el mismo proyecto de Cloudflare (`POST /api/contacto`), que envía un email al dueño con el servicio de email de Cloudflare.
-  - Sin base de datos.
-  - Si falla el envío, el usuario ve el error y un email alternativo.
-- La misma infraestructura sirve para `/contacto/`.
+- **Canal principal de venta: marketplaces** como Publisuites, donde el dueño da de alta la web (respuesta del dueño). Los anunciantes llegan sobre todo por ahí, así que la web solo necesita una vía de contacto directa sencilla.
+- **Contacto en v1 (decisión de Claude):** sin formulario. Se publica `publicidad@zapatosmoda.org`, que Cloudflare Email Routing reenvía gratis al email del dueño, y el dueño contesta desde su email personal. Por defecto el destino es el email de la cuenta de Cloudflare del dueño, que este puede cambiar.
+- **Formulario con Turnstile y `POST /api/contacto`: pospuesto.** Si se añade, enviar a una dirección de destino verificada de la propia cuenta es gratis en cualquier plan (comprobado en la documentación de Cloudflare, 2026-12-10).
+- Los artículos que llegan desde marketplaces suelen venir redactados por el anunciante y pidiendo enlaces "dofollow". Se publican con `sponsored`, y el dueño decide `linkRel` en cada caso.
+- Si Publisuites u otro marketplace pide conectar Google Analytics para verificar el tráfico, se aplica lo previsto en 6.6 (GA4 con banner de consentimiento).
 
 ### 6.8 Legal y privacidad
 - **Aviso legal** con los datos del titular que exige la LSSI-CE.
-- **Privacidad:** RGPD, qué datos recoge el formulario, para qué, base legal, conservación y derechos.
+  - **Dato pendiente del dueño:** si el titular es una persona física o una empresa, con nombre o razón social, NIF y domicilio. Mientras falte, la página lleva marcadores visibles y la web **no se lanza** con ellos.
+- **Privacidad:** RGPD (datos de quien escribe por email, analítica sin cookies, derechos).
 - **Cookies:** la web no usa cookies de seguimiento (analítica sin cookies, fuentes propias). Se explica, y no hay banner. Si en el futuro se añade publicidad display o analítica con cookies, habrá que añadir un banner.
 
 ### 6.9 Infraestructura
 - Proyecto Astro en la raíz del repo y Node LTS.
-- Cloudflare: un Worker `zapatosmoda` que sirve `dist/` como static assets, más la ruta `/api/contacto`.
+- Cloudflare: un Worker `zapatosmoda` que sirve `dist/` como static assets. En v1 es 100 % estático, sin endpoints.
   - Dominios personalizados `zapatosmoda.org` y `www.zapatosmoda.org` (este redirige al apex). Se eliminan los registros A/AAAA actuales.
   - Workers Builds conectado a GitHub: push a `main` publica en producción, y cada rama tiene su URL de vista previa (sin indexar).
-- Secretos (clave de Turnstile, destino del email) en variables de Cloudflare, nunca en el repo.
+- Email Routing en la zona: registros MX y SPF de Cloudflare, y la regla `publicidad@` → email del dueño (verificado).
+- Si en el futuro hay secretos (por ejemplo, Turnstile), irán en variables de Cloudflare, nunca en el repo.
+
+### 6.9b Dominio con historia: recuperar lo que ya vale
+El dueño confirma que `zapatosmoda.org` **tuvo antes una web de moda y calzado**. Puede que haya enlaces externos apuntando a URLs antiguas, que hoy dan error. Recuperarlos suma autoridad, que es justo lo que se vende.
+1. **Inventario de URLs antiguas:**
+   - el archivo de Internet (Wayback Machine, API CDX), consultando con el nombre del dominio, cosa que el dueño acepta al aprobar este documento;
+   - Google Search Console, en cuanto se verifique el dominio (informe de enlaces y páginas con error 404);
+   - Bing Webmaster Tools.
+2. **Revisar el historial:** comprobar en las capturas del archivo que la web antigua no tuvo contenido spam (casinos, farmacia, idiomas raros) ni penalizaciones (acciones manuales en Search Console). Si las hubo, avisar al dueño antes de lanzar.
+3. **Mapa de redirecciones 301:**
+   - URL antigua con equivalente nuevo → 301 a la nueva;
+   - URL antigua con enlaces externos pero sin equivalente → crear contenido equivalente o 301 a la categoría más cercana;
+   - resto → 404 o 410.
+   - Las redirecciones van en Cloudflare (fichero de redirecciones del proyecto o Bulk Redirects); el constructor elige.
+4. Si el contenido antiguo era del dueño y tiene copia, se pueden **rescatar y actualizar** los mejores artículos manteniendo sus URLs. Opcional, según lo que aparezca.
 
 ### 6.10 Calidad y pruebas
 - Pruebas unitarias (Vitest) de toda la lógica de las herramientas:
@@ -268,7 +294,7 @@ Los redacta Claude y los revisa el dueño. Han de ser originales, con estructura
 3. Pisada pronadora, supinadora o neutra: cómo saber la tuya y qué zapato necesitas
 4. Qué color de zapatos combina con cada color de ropa
 5. Colorimetría personal: qué calzado favorece a cada estación
-6. Tipos de horma: estrecha, normal o ancha, y qué marcas suelen tallar cada una (solo datos verificables)
+6. Tipos de horma: cómo saber si un zapato te viene estrecho, normal o ancho. Las marcas solo se citan cuando su propia guía lo indica.
 7. Piel, ante, sintético o tejido técnico: cómo elegir el material
 8. Cosido Goodyear, Blake o pegado: qué significa y por qué importa
 9. Pie plano: qué buscar en el zapato y en la plantilla
@@ -283,5 +309,15 @@ Más la página pilar `/pasos/`, el texto de las tres herramientas, Sobre nosotr
 - Las ilustraciones SVG de portada de los artículos, en el estilo de las constelaciones.
 - El orden de construcción, siempre que la portada, las tres herramientas y el SEO técnico estén en el lanzamiento.
 
-## 8. Preguntas abiertas para el dueño
-_(Se completan tras la revisión del constructor.)_
+## 8. Preguntas de la revisión y respuestas
+
+| Pregunta | Respuesta | Dónde se aplica |
+|---|---|---|
+| ¿Quién firma? | **Dolores Martínez** (dueño) + reglas de honestidad (Claude) | 6.3 |
+| ¿Uso de IA declarado? | Sí (decisión de Claude) | 6.3 |
+| ¿El dominio tuvo web? | **Sí, una web de moda y calzado** (dueño) | 3, 6.9b |
+| ¿Cómo llegan los anunciantes? | **Por marketplaces como Publisuites** (dueño). Email por reenvío gratuito y sin formulario en v1 (Claude) | 6.7 |
+| ¿Tallas por marca en el lanzamiento? | Solo marcas con guía oficial y sin opiniones de horma inventadas (Claude) | 6.3 |
+| ¿Revisión sanitaria? | No en v1; avisos de "orientativo" (Claude) | 6.4 |
+
+**Pendiente del dueño (no bloquea el plan, sí el lanzamiento):** los datos del titular para el aviso legal, y si Dolores Martínez es una persona real o un seudónimo, que decide foto y bio.

@@ -1,0 +1,349 @@
+---
+// Anatomía de una zapatilla: cada parte se ilumina al pasar el ratón, al tocarla o al elegirla en la lista,
+// y su explicación aparece al lado. Mientras nadie la toca, hace un recorrido sola por las partes.
+// Sin JS se ven el dibujo y todas las explicaciones.
+const PARTS = [
+  { id: 'puntera', name: 'Puntera', x: 128, y: 286, text: 'La parte delantera, donde van los dedos. Debe dejar un pequeño margen por delante del dedo más largo y sitio para moverlos. Si es muy estrecha, roza el meñique y el juanete.' },
+  { id: 'pala', name: 'Pala o empeine', x: 204, y: 266, text: 'La pieza que cubre la parte alta del pie. Si el zapato aprieta por arriba, el problema suele estar en la pala o en el volumen de la horma, no en la talla.' },
+  { id: 'cordones', name: 'Cordones y ojales', x: 270, y: 206, text: 'Ajustan la pala al pie. Un buen atado reparte la presión: si notas un punto que aprieta en el empeine, sáltate ese ojal al atar.' },
+  { id: 'lengueta', name: 'Lengüeta', x: 334, y: 162, text: 'La lengua acolchada que queda bajo los cordones. Protege el empeine del roce y de la presión de los nudos.' },
+  { id: 'cuello', name: 'Cuello', x: 404, y: 178, text: 'El borde acolchado que rodea el tobillo. Si roza el hueso del tobillo o el tendón de Aquiles, ese modelo no es para ti, por cómodo que sea lo demás.' },
+  { id: 'contrafuerte', name: 'Contrafuerte', x: 438, y: 244, text: 'La pieza rígida que envuelve el talón por detrás. Sujeta el pie y evita que el talón baile. Apriétalo con los dedos: si se hunde sin resistencia, sujeta poco.' },
+  { id: 'plantilla', name: 'Plantilla', x: 300, y: 282, text: 'La capa interior donde apoya la planta. Si es extraíble, puedes cambiarla por una propia o por una ortopédica.' },
+  { id: 'entresuela', name: 'Entresuela', x: 256, y: 307, text: 'La capa entre la plantilla y la suela que amortigua cada paso. En las zapatillas de correr es la que más se nota y la primera que se gasta.' },
+  { id: 'suela', name: 'Suela', x: 196, y: 333, text: 'La capa que toca el suelo. El dibujo y el material deciden el agarre: goma con relieve para la lluvia, cuero liso para vestir.' },
+] as const;
+---
+
+<div class="anat" data-anat data-anim>
+  <figure class="anat-figure">
+    <svg class="anat-svg" viewBox="56 120 430 240" role="img" aria-labelledby="anat-title">
+      <title id="anat-title">Zapatilla vista de lado con sus nueve partes: puntera, pala, cordones, lengüeta, cuello, contrafuerte, plantilla, entresuela y suela</title>
+      <defs>
+        <clipPath id="anat-upper-clip">
+          <path d="M80,318 C76,300 84,284 112,262 C140,252 160,246 176,242 C196,236 212,226 226,218 C252,204 276,188 296,178 C312,170 320,160 330,160 C340,162 346,176 352,182 C370,176 392,166 410,166 C432,170 448,184 452,200 C460,222 462,242 462,262 C462,284 458,302 452,318 Z"></path>
+        </clipPath>
+      </defs>
+      <ellipse cx="270" cy="342" rx="210" ry="12" fill="url(#art-glow)"></ellipse>
+      <use class="anat-spark" href="#art-spark" x="98" y="176" width="14" height="14" fill="#FFF6DA"></use>
+      <use class="anat-spark" href="#art-spark" x="462" y="140" width="10" height="10" fill="#7EE0FF" style="--d:-1.2s"></use>
+      <use class="anat-spark" href="#art-spark" x="200" y="150" width="9" height="9" fill="#FF9AD5" style="--d:-2.4s"></use>
+
+      <path class="ap" data-part="pala" d="M80,318 C76,300 84,284 112,262 C140,252 160,246 176,242 C196,236 212,226 226,218 C252,204 276,188 296,178 C312,170 320,160 330,160 C340,162 346,176 352,182 C370,176 392,166 410,166 C432,170 448,184 452,200 C460,222 462,242 462,262 C462,284 458,302 452,318 Z"></path>
+      <g clip-path="url(#anat-upper-clip)">
+        <path class="ap" data-part="puntera" d="M40,226 L160,226 C171,256 180,288 188,334 L40,334 Z"></path>
+        <path class="ap" data-part="contrafuerte" d="M420,150 C404,200 398,262 410,334 L490,334 L490,150 Z"></path>
+        <path class="ap ap-line" data-part="cuello" d="M352,182 C370,176 392,166 410,166 C432,170 448,184 452,200"></path>
+      </g>
+      <path class="ap" data-part="lengueta" d="M316,178 C313,160 320,145 332,143 C345,143 351,158 355,182 C346,188 330,190 316,178 Z"></path>
+      <g class="ap ap-laces" data-part="cordones">
+        <line x1="232" y1="236" x2="250" y2="212"></line>
+        <line x1="254" y1="224" x2="272" y2="200"></line>
+        <line x1="276" y1="212" x2="294" y2="188"></line>
+        <line x1="298" y1="200" x2="314" y2="178"></line>
+        <circle cx="236" cy="228" r="3"></circle>
+        <circle cx="258" cy="216" r="3"></circle>
+        <circle cx="280" cy="204" r="3"></circle>
+        <circle cx="302" cy="192" r="3"></circle>
+      </g>
+      <path class="ap ap-dash" data-part="plantilla" d="M100,288 C200,284 340,281 448,281"></path>
+      <path class="ap" data-part="entresuela" d="M84,300 C200,296 340,292 458,292 L452,318 C380,326 300,328 160,326 C118,325 92,322 80,318 Z"></path>
+      <path class="ap" data-part="suela" d="M80,318 C92,322 118,325 160,326 C300,328 380,326 452,318 L449,330 C380,339 300,341 160,339 C118,338 92,335 82,328 Z"></path>
+      <path class="tread" d="M110,331 v5 M140,333 v5 M170,334 v5 M200,334 v5 M230,334 v5 M260,334 v5 M290,334 v5 M320,333 v5 M350,332 v5 M380,331 v5 M410,328 v5"></path>
+
+      {PARTS.map((p) => <circle class="pin" data-part={p.id} cx={p.x} cy={p.y} r="5" />)}
+    </svg>
+  </figure>
+
+  <ol class="anat-list">
+    {
+      PARTS.map((p, i) => (
+        <li class="anat-item" data-part={p.id}>
+          <button type="button" class="anat-btn" data-part={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class="anat-num">{String(i + 1).padStart(2, '0')}</span>
+            {p.name}
+          </button>
+          <p class="anat-desc">{p.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<script>
+  const ORDER_DELAY = 3200;
+  for (const root of document.querySelectorAll<HTMLElement>('[data-anat]')) {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('.anat-btn')];
+    const ids = buttons.map((b) => b.dataset.part!);
+    let current = ids[0];
+    let touched = false;
+    let visible = false;
+
+    const show = (id: string) => {
+      current = id;
+      for (const el of root.querySelectorAll<HTMLElement | SVGElement>('[data-part]')) el.classList.toggle('on', el.dataset.part === id);
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.part === id));
+    };
+    const stopTour = () => {
+      touched = true;
+    };
+
+    root.classList.add('js');
+    show(current);
+
+    for (const b of buttons) {
+      b.addEventListener('click', () => {
+        stopTour();
+        show(b.dataset.part!);
+      });
+      b.addEventListener('mouseenter', () => {
+        stopTour();
+        show(b.dataset.part!);
+      });
+    }
+    for (const part of root.querySelectorAll<SVGElement>('.ap, .pin')) {
+      const pick = () => {
+        stopTour();
+        show(part.dataset.part!);
+      };
+      part.addEventListener('pointerenter', pick);
+      part.addEventListener('click', pick);
+    }
+    root.addEventListener('focusin', stopTour);
+
+    // Recorrido automático mientras se ve y nadie la ha tocado (no con «reducir movimiento»).
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(root);
+      setInterval(() => {
+        if (touched || !visible || document.hidden) return;
+        show(ids[(ids.indexOf(current) + 1) % ids.length]);
+      }, ORDER_DELAY);
+    }
+  }
+</script>
+
+<style>
+  .anat {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .anat-figure {
+    position: relative;
+    padding: 18px;
+    border-radius: 28px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse at 50% 40%, rgba(182, 156, 255, 0.14), transparent 65%),
+      rgba(22, 12, 41, 0.55);
+  }
+  .anat-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Partes */
+  .ap {
+    fill: #2b1846;
+    stroke: #f4eeff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    cursor: pointer;
+    transition:
+      opacity 0.35s ease,
+      fill 0.35s ease,
+      stroke 0.35s ease;
+  }
+  .ap[data-part='pala'] {
+    fill: url(#art-night);
+  }
+  .ap[data-part='lengueta'] {
+    fill: #352063;
+  }
+  .ap[data-part='entresuela'] {
+    fill: #f4eeff;
+    stroke: #160c29;
+  }
+  .ap[data-part='suela'] {
+    fill: #8e7fb5;
+    stroke: #160c29;
+  }
+  .ap-line {
+    fill: none;
+    stroke: #4a3380;
+    stroke-width: 16;
+    stroke-linecap: round;
+  }
+  .ap-laces {
+    fill: #160c29;
+    stroke: #f4eeff;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .ap-laces circle {
+    stroke-width: 1.5;
+    fill: #f2c46d;
+  }
+  .ap-dash {
+    fill: none;
+    stroke: #f2c46d;
+    stroke-width: 2;
+    stroke-dasharray: 7 6;
+    stroke-linecap: round;
+  }
+  .tread {
+    stroke: #160c29;
+    stroke-width: 2;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  /* Parte elegida: iris y brillo; el resto se apaga un poco. */
+  .js .ap:not(.on) {
+    opacity: 0.5;
+  }
+  .ap.on {
+    fill: url(#art-iris);
+    stroke: #fff6da;
+    filter: drop-shadow(0 0 10px rgba(182, 156, 255, 0.85));
+    animation: anat-glow 1.8s ease-in-out infinite;
+  }
+  .ap-line.on,
+  .ap-dash.on {
+    fill: none;
+    stroke: #ffd27a;
+  }
+  .ap-dash.on {
+    stroke-width: 3.5;
+  }
+  .ap-laces.on {
+    fill: #160c29;
+  }
+  .ap-laces.on line {
+    stroke: #7ee0ff;
+  }
+  @keyframes anat-glow {
+    50% {
+      opacity: 0.82;
+    }
+  }
+
+  /* Puntos de luz sobre cada parte */
+  .pin {
+    fill: #fff6da;
+    stroke: rgba(242, 196, 109, 0.55);
+    stroke-width: 6;
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anat-pin 2.6s ease-in-out infinite;
+  }
+  .pin:nth-of-type(2n) {
+    animation-delay: -0.9s;
+  }
+  .pin:nth-of-type(3n) {
+    animation-delay: -1.7s;
+  }
+  .pin.on {
+    fill: #ffd27a;
+    stroke: rgba(255, 210, 122, 0.8);
+    animation-duration: 0.9s;
+  }
+  @keyframes anat-pin {
+    50% {
+      transform: scale(1.45);
+      stroke-opacity: 0.15;
+    }
+  }
+  .anat-spark {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anat-twinkle 3.2s ease-in-out var(--d, 0s) infinite;
+  }
+  @keyframes anat-twinkle {
+    50% {
+      transform: scale(0.4) rotate(45deg);
+      opacity: 0.35;
+    }
+  }
+
+  /* Lista */
+  .anat-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    counter-reset: none;
+  }
+  .anat-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    background: transparent;
+    color: var(--mute);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+  .anat-num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .anat-btn:hover,
+  .anat-btn[aria-pressed='true'] {
+    color: var(--star);
+    background: rgba(182, 156, 255, 0.1);
+    border-color: rgba(182, 156, 255, 0.35);
+  }
+  .anat-desc {
+    margin: 4px 14px 8px 46px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #e6defa;
+  }
+  .js .anat-item:not(.on) .anat-desc {
+    display: none;
+  }
+  .js .anat-item.on .anat-desc {
+    animation: anat-desc 0.45s ease both;
+  }
+  @keyframes anat-desc {
+    from {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+  .anat[data-paused] * {
+    animation-play-state: paused !important;
+  }
+
+  @media (max-width: 860px) {
+    .anat {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .anat-figure {
+      padding: 8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pin,
+    .anat-spark,
+    .ap.on {
+      animation: none;
+    }
+  }
+</style>

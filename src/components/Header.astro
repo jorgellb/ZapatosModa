@@ -88,10 +88,32 @@ const isCurrent = (href: string) => href === active;
   .nav-desktop a[aria-current='page'] {
     color: var(--star);
   }
-  .nav-desktop a[aria-current='page'] {
-    text-decoration: underline;
-    text-decoration-color: var(--gold);
-    text-underline-offset: 6px;
+  /* Subrayado iris que crece desde el centro; fijo en la sección actual. */
+  .nav-desktop a {
+    position: relative;
+  }
+  .nav-desktop a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--iris);
+    background-size: 200% 100%;
+    transform: scaleX(0);
+    transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nav-desktop a:hover::after,
+  .nav-desktop a[aria-current='page']::after {
+    transform: scaleX(1);
+    animation: nav-flow 3s linear infinite;
+  }
+  @keyframes nav-flow {
+    to {
+      background-position: 200% 0;
+    }
   }
   .search-pill {
     margin-left: auto;

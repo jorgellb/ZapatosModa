@@ -1,0 +1,287 @@
+---
+// Capa mágica de todas las páginas, sin dependencias:
+// - cielo de estrellas que titilan, se mueven con el scroll y el ratón, y estrellas fugaces;
+// - polvo de estrellas que sigue al cursor y chispas al pulsar;
+// - aparición suave de bloques al bajar, tarjetas holográficas que se inclinan, botones magnéticos;
+// - barra de lectura (si la página tiene .read-progress) y pausa de ilustraciones fuera de pantalla.
+// Con «reducir movimiento» solo se pinta el cielo quieto. Sin JS no se oculta nada.
+---
+
+<canvas class="magic-sky" aria-hidden="true"></canvas>
+<canvas class="magic-fx" aria-hidden="true"></canvas>
+
+<script>
+  import { seeded, tiltFor, readProgress, makeStars, spawnBurst, stepParticles, type Particle } from '../lib/magic/math';
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TONES = ['#7EE0FF', '#B69CFF', '#FF9AD5', '#FFD27A'];
+  const rand = Math.random;
+
+  const sky = document.querySelector<HTMLCanvasElement>('.magic-sky');
+  const fx = document.querySelector<HTMLCanvasElement>('.magic-fx');
+  const sctx = sky?.getContext('2d');
+  const fctx = fx?.getContext('2d');
+
+  let W = 0;
+  let H = 0;
+  const stars = makeStars(innerWidth < 720 ? 70 : 150, seeded(20261211));
+  let pointerX = innerWidth / 2;
+  let pointerY = innerHeight / 2;
+
+  const resize = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth;
+    H = innerHeight;
+    for (const [c, ctx] of [
+      [sky, sctx],
+      [fx, fctx],
+    ] as const) {
+      if (!c || !ctx) continue;
+      c.width = Math.round(W * dpr);
+      c.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  };
+
+  // ── Cielo ────────────────────────────────────────────────────────────────
+  type Shooting = { x: number; y: number; vx: number; vy: number; t: number };
+  let shooting: Shooting | null = null;
+  let nextShoot = performance.now() + 3500;
+
+  const drawSky = (now: number) => {
+    if (!sctx) return;
+    sctx.clearRect(0, 0, W, H);
+    const t = now / 1000;
+    const px = (pointerX / Math.max(W, 1) - 0.5) * 24;
+    const py = (pointerY / Math.max(H, 1) - 0.5) * 16;
+    const sy = scrollY;
+    for (const s of stars) {
+      const x = s.x * W - px * s.depth;
+      let y = (s.y * H - sy * s.depth * 0.12 - py * s.depth) % H;
+      if (y < 0) y += H;
+      const a = reduce ? 0.6 : 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      sctx.globalAlpha = a * (0.45 + s.depth * 0.55);
+      sctx.fillStyle = s.depth > 0.85 ? '#FFF6DA' : '#F4EEFF';
+      sctx.beginPath();
+      sctx.arc(x, y, s.r * (0.7 + s.depth * 0.5), 0, Math.PI * 2);
+      sctx.fill();
+    }
+    if (reduce) return;
+    if (!shooting && now > nextShoot) {
+      shooting = { x: W * (0.45 + rand() * 0.5), y: H * rand() * 0.35, vx: -(520 + rand() * 260), vy: 220 + rand() * 120, t: 0 };
+      nextShoot = now + 7000 + rand() * 9000;
+    }
+    if (shooting) {
+      const s = shooting;
+      const len = 0.09;
+      const grad = sctx.createLinearGradient(s.x, s.y, s.x - s.vx * len, s.y - s.vy * len);
+      grad.addColorStop(0, 'rgba(255,246,218,0.95)');
+      grad.addColorStop(1, 'rgba(255,246,218,0)');
+      sctx.globalAlpha = Math.min(1, (0.9 - s.t) * 2);
+      sctx.strokeStyle = grad;
+      sctx.lineWidth = 1.6;
+      sctx.lineCap = 'round';
+      sctx.beginPath();
+      sctx.moveTo(s.x, s.y);
+      sctx.lineTo(s.x - s.vx * len, s.y - s.vy * len);
+      sctx.stroke();
+    }
+    sctx.globalAlpha = 1;
+  };
+
+  // ── Chispas (cursor y clics) ────────────────────────────────────────────
+  let particles: Particle[] = [];
+  const MAX_PARTICLES = 220;
+
+  const sparkle = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number) => {
+    ctx.beginPath();
+    ctx.moveTo(x, y - r);
+    ctx.quadraticCurveTo(x + r * 0.18, y - r * 0.18, x + r, y);
+    ctx.quadraticCurveTo(x + r * 0.18, y + r * 0.18, x, y + r);
+    ctx.quadraticCurveTo(x - r * 0.18, y + r * 0.18, x - r, y);
+    ctx.quadraticCurveTo(x - r * 0.18, y - r * 0.18, x, y - r);
+    ctx.fill();
+  };
+
+  const drawFx = () => {
+    if (!fctx) return;
+    fctx.clearRect(0, 0, W, H);
+    fctx.globalCompositeOperation = 'lighter';
+    for (const p of particles) {
+      const k = p.life / p.max;
+      fctx.globalAlpha = k;
+      fctx.fillStyle = TONES[p.tone];
+      sparkle(fctx, p.x, p.y, p.size * (0.6 + k * 1.4));
+    }
+    fctx.globalCompositeOperation = 'source-over';
+    fctx.globalAlpha = 1;
+  };
+
+  // ── Bucle ───────────────────────────────────────────────────────────────
+  let last = performance.now();
+  let skyFrame = 0;
+  const loop = (now: number) => {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    if (shooting) {
+      shooting.x += shooting.vx * dt;
+      shooting.y += shooting.vy * dt;
+      shooting.t += dt;
+      if (shooting.t > 0.9) shooting = null;
+    }
+    // El cielo a ~30 fps basta para titilar; las chispas a la tasa completa.
+    if (++skyFrame % 2 === 0 || shooting) drawSky(now);
+    if (particles.length) {
+      particles = stepParticles(particles, dt);
+      drawFx();
+    }
+    requestAnimationFrame(loop);
+  };
+
+  resize();
+  addEventListener('resize', () => {
+    resize();
+    if (reduce) drawSky(0);
+  });
+  if (reduce) {
+    drawSky(0);
+  } else {
+    requestAnimationFrame(loop);
+  }
+
+  // ── Puntero: polvo de estrellas, inclinación y botones magnéticos ───────
+  let lastDust = 0;
+  let tilted: HTMLElement | null = null;
+  let magnet: HTMLElement | null = null;
+  // Capas que se desplazan con el ratón: data-parallax="píxeles máximos" (negativo = al revés).
+  const layers = [...document.querySelectorAll<HTMLElement>('[data-parallax]')].map((el) => ({ el, k: Number(el.dataset.parallax) || 0 }));
+
+  const resetTilt = (el: HTMLElement) => {
+    el.classList.remove('tilting');
+    for (const v of ['--rx', '--ry']) el.style.setProperty(v, '0');
+  };
+  const resetMagnet = (el: HTMLElement) => {
+    el.style.setProperty('--bx', '0px');
+    el.style.setProperty('--by', '0px');
+  };
+
+  if (!reduce) {
+    addEventListener(
+      'pointermove',
+      (e) => {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        // Polvo, inclinación, imanes y paralaje solo con ratón (en táctil no hay «hover»).
+        if (e.pointerType !== 'mouse') return;
+        const nx = e.clientX / innerWidth - 0.5;
+        const ny = e.clientY / innerHeight - 0.5;
+        for (const { el, k } of layers) {
+          el.style.setProperty('--px', (nx * 2 * k).toFixed(1));
+          el.style.setProperty('--py', (ny * 2 * k * 0.6).toFixed(1));
+        }
+        const now = performance.now();
+        if (now - lastDust > 28 && particles.length < MAX_PARTICLES) {
+          lastDust = now;
+          particles.push({
+            x: e.clientX + (rand() - 0.5) * 6,
+            y: e.clientY + (rand() - 0.5) * 6,
+            vx: (rand() - 0.5) * 30,
+            vy: 10 + rand() * 25,
+            life: 0.7,
+            max: 0.7,
+            size: 1.4 + rand() * 1.6,
+            tone: Math.floor(rand() * 4),
+          });
+        }
+        const target = e.target instanceof Element ? e.target : null;
+        const card = target?.closest<HTMLElement>('.tilt') ?? null;
+        if (tilted && tilted !== card) resetTilt(tilted);
+        tilted = card;
+        if (card) {
+          const t = tiltFor(card.getBoundingClientRect(), e.clientX, e.clientY, 7);
+          card.classList.add('tilting');
+          card.style.setProperty('--rx', String(t.rx));
+          card.style.setProperty('--ry', String(t.ry));
+          card.style.setProperty('--mx', `${t.mx}%`);
+          card.style.setProperty('--my', `${t.my}%`);
+        }
+        const btn = target?.closest<HTMLElement>('.btn') ?? null;
+        if (magnet && magnet !== btn) resetMagnet(magnet);
+        magnet = btn;
+        if (btn) {
+          const r = btn.getBoundingClientRect();
+          btn.style.setProperty('--bx', `${((e.clientX - r.left) / r.width - 0.5) * 8}px`);
+          btn.style.setProperty('--by', `${((e.clientY - r.top) / r.height - 0.5) * 6}px`);
+        }
+      },
+      { passive: true },
+    );
+    document.documentElement.addEventListener('pointerleave', () => {
+      if (tilted) resetTilt(tilted);
+      if (magnet) resetMagnet(magnet);
+      tilted = magnet = null;
+    });
+    addEventListener(
+      'pointerdown',
+      (e) => {
+        if (particles.length < MAX_PARTICLES) particles.push(...spawnBurst(e.clientX, e.clientY, 14, rand));
+      },
+      { passive: true },
+    );
+  }
+
+  // ── Aparición al bajar ──────────────────────────────────────────────────
+  // Solo bloques que empiezan fuera de la pantalla: lo visible al cargar no se toca (no retrasa el LCP).
+  const REVEAL =
+    'main .sec-head, main .card, main .cat-row > li, main .prose > h2, main .prose > figure, main .prose > table, main .prose > .table-wrap, main .faq, main .art-figure, main .tools > li, main .anat-figure, main .anat-list > li, main .side-art, main [data-reveal]';
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    );
+    for (const el of document.querySelectorAll<HTMLElement>(REVEAL)) {
+      if (el.getBoundingClientRect().top < innerHeight) continue;
+      const index = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--rv-delay', `${Math.min(index, 5) * 70}ms`);
+      el.classList.add('rv');
+      io.observe(el);
+    }
+  }
+
+  // ── Pausa de ilustraciones fuera de pantalla ────────────────────────────
+  if ('IntersectionObserver' in window) {
+    const pause = new IntersectionObserver((entries) => {
+      for (const entry of entries) entry.target.toggleAttribute('data-paused', !entry.isIntersecting);
+    });
+    for (const el of document.querySelectorAll('.art, [data-anim]')) pause.observe(el);
+  }
+
+  // ── Barra de lectura ────────────────────────────────────────────────────
+  const bar = document.querySelector<HTMLElement>('.read-progress');
+  const target = document.querySelector<HTMLElement>('[data-progress-target]');
+  if (bar && target) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const r = target.getBoundingClientRect();
+      bar.style.setProperty('--p', String(readProgress(scrollY, innerHeight, r.top + scrollY, r.height)));
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+  }
+</script>

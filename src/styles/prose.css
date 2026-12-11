@@ -83,3 +83,82 @@
 .prose img {
   border-radius: var(--radius);
 }
+
+/* ── Adornos mágicos ─────────────────────────────────────────────── */
+/* Chispa de 4 puntas como máscara: el color lo pone background. */
+.prose > h2::before,
+.prose > ul > li::before {
+  content: '';
+  display: inline-block;
+  background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0-10C1-3 3-1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.prose > h2::before {
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.36em;
+  vertical-align: 0.04em;
+  background: var(--iris);
+  background-size: 300% 300%;
+  animation: prose-twinkle 5s ease-in-out infinite;
+}
+@keyframes prose-twinkle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+    background-position: 0% 50%;
+  }
+  50% {
+    transform: rotate(90deg) scale(0.72);
+    background-position: 100% 50%;
+  }
+}
+.prose > ul {
+  list-style: none;
+  padding-left: 1.5em;
+}
+.prose > ul > li {
+  position: relative;
+}
+.prose > ul > li::before {
+  position: absolute;
+  left: -1.35em;
+  top: 0.5em;
+  width: 0.7em;
+  height: 0.7em;
+}
+.prose > ul > li:nth-child(3n + 2)::before {
+  background: var(--iris-1);
+}
+.prose > ul > li:nth-child(3n)::before {
+  background: var(--iris-3);
+}
+.prose blockquote {
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(180deg, var(--iris-1), var(--iris-3), var(--iris-4)) 1;
+  background: linear-gradient(90deg, rgba(182, 156, 255, 0.08), transparent 70%);
+  padding-block: 0.4em;
+}
+.prose > hr {
+  height: 2px;
+  border: 0;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 9px, transparent 9px 16px);
+  opacity: 0.7;
+}
+.prose tbody tr {
+  transition: background-color 0.2s ease;
+}
+.prose tbody tr:hover {
+  background: rgba(182, 156, 255, 0.08);
+}
+/* Las ilustraciones laterales (SideArt) flotan junto a los párrafos; tablas y bloques anchos van debajo. */
+.prose > table,
+.prose > figure,
+.prose > .table-wrap,
+.prose > [class*='grid'] {
+  clear: both;
+}
+.prose > h2 {
+  clear: both;
+}

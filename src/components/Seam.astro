@@ -1,0 +1,144 @@
+---
+// Separador con forma de costura: al entrar en pantalla una aguja cose la puntada dorada de lado a lado
+// y luego un destello recorre el hilo de vez en cuando. Decorativo.
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<div class:list={['seam container', cls]} aria-hidden="true" data-reveal data-anim>
+  <div class="seam-track">
+    <span class="seam-fold"></span>
+    <span class="seam-stitch"></span>
+    <span class="seam-glint"></span>
+    <span class="seam-needle">
+      <svg viewBox="0 0 60 24">
+        <path d="M2 12 C 14 4, 26 20, 38 12" fill="none" stroke="#F2C46D" stroke-width="1.4" stroke-linecap="round"></path>
+        <path d="M36 11.2 L58 12 L36 12.8 Z" fill="#F4EEFF"></path>
+        <ellipse cx="40" cy="12" rx="2.2" ry=".7" fill="#160C29"></ellipse>
+      </svg>
+    </span>
+  </div>
+</div>
+
+<style>
+  .seam {
+    padding-block: 28px;
+  }
+  .seam-track {
+    position: relative;
+    height: 24px;
+  }
+  .seam-fold,
+  .seam-stitch,
+  .seam-glint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+  }
+  .seam-fold {
+    height: 1px;
+    margin-top: 7px;
+    background: linear-gradient(90deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+  }
+  .seam-stitch {
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 18px);
+    -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    opacity: 0.85;
+  }
+  .seam-glint {
+    height: 10px;
+    margin-top: -5px;
+    width: 90px;
+    background: radial-gradient(closest-side, rgba(255, 246, 218, 0.95), rgba(242, 196, 109, 0.35) 45%, transparent);
+    opacity: 0;
+    animation: seam-glint 8s ease-in-out 2.4s infinite;
+  }
+  .seam-needle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 24px;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .seam-needle svg {
+    width: 60px;
+    height: 24px;
+    margin-left: -50px;
+  }
+
+  /* Al aparecer (Magic.astro pone .rv y luego .in): la puntada se cose y la aguja la acompaña. */
+  .seam:global(.rv) .seam-stitch {
+    clip-path: inset(0 100% 0 0);
+  }
+  .seam:global(.in) .seam-stitch {
+    animation: seam-sew 1.8s cubic-bezier(0.45, 0, 0.2, 1) both;
+  }
+  .seam:global(.in) .seam-needle {
+    animation: seam-needle 1.8s cubic-bezier(0.45, 0, 0.2, 1) both;
+  }
+  .seam:global(.in) .seam-needle svg {
+    animation: seam-bob 0.3s ease-in-out 6;
+  }
+
+  @keyframes seam-sew {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes seam-needle {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    8%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+  @keyframes seam-bob {
+    50% {
+      transform: translateY(-4px) rotate(-6deg);
+    }
+  }
+  @keyframes seam-glint {
+    0% {
+      opacity: 0;
+      transform: translateX(-90px);
+    }
+    10% {
+      opacity: 1;
+    }
+    40% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+      transform: translateX(calc(min(100vw, 1200px) - 40px));
+    }
+  }
+  .seam[data-paused] * {
+    animation-play-state: paused !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seam-glint {
+      display: none;
+    }
+  }
+</style>

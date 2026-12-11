@@ -38,6 +38,7 @@ Web de ZapatosModa: guías, herramientas y tendencias para elegir bien el calzad
 | `npm run dev` | Servidor de desarrollo |
 | `npm test` | Pruebas (Vitest) |
 | `npm run check` | Tipos (`astro check`) y pruebas |
+| `node scripts/check-articles.mjs` | Revisa en segundos el frontmatter de los artículos (largo del título y la descripción, categoría, autor) sin compilar |
 | `npm run build` | Compila en `dist/`, indexa la búsqueda (Pagefind) y revisa el resultado |
 | `npm run preview` | Sirve `dist/` con Wrangler, como en Cloudflare |
 

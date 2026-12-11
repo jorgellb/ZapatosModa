@@ -18,3 +18,7 @@ it('enforces description length 140–160 and known categories', () => {
 it('requires coverAlt when cover is set', () => {
   expect(() => articleFields.parse({ ...base, cover: '/img/a.svg' })).toThrow();
 });
+it('accepts a known illustration name and rejects an unknown one', () => {
+  expect(articleFields.parse({ ...base, art: 'horma' }).art).toBe('horma');
+  expect(() => articleFields.parse({ ...base, art: 'unicornio' })).toThrow();
+});

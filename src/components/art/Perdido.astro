@@ -1,0 +1,112 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-perdido', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <ellipse cx="140" cy="86" rx="96" ry="72" fill="url(#art-glow)"></ellipse>
+  <g class="dust" fill="#FFF6DA">
+    <circle cx="22" cy="30" r="1.1"></circle>
+    <circle cx="70" cy="16" r="0.8"></circle>
+    <circle cx="118" cy="30" r="1"></circle>
+    <circle cx="224" cy="22" r="0.9"></circle>
+    <circle cx="230" cy="110" r="1.1"></circle>
+    <circle cx="196" cy="160" r="0.9"></circle>
+    <circle cx="130" cy="166" r="1"></circle>
+    <circle cx="96" cy="140" r="0.8"></circle>
+    <circle cx="12" cy="86" r="0.9"></circle>
+    <circle cx="160" cy="138" r="0.8"></circle>
+  </g>
+  <path class="shoot" d="M206,40L222,32"></path>
+  <circle cx="52" cy="132" r="34" fill="url(#art-glow-gold)"></circle>
+  <g class="planet">
+    <path class="ring" d="M18,140A35,8 -13.2 0 1 86,124"></path>
+    <circle class="globe" cx="52" cy="132" r="19"></circle>
+    <path class="band" d="M35,124C44,121 60,121 69,125M34,136C44,133 58,133 70,137"></path>
+    <circle class="crater" cx="59" cy="129" r="2.6"></circle>
+    <circle class="crater" cx="45" cy="141" r="1.8"></circle>
+    <path class="ring" d="M18,140A35,8 -13.2 0 0 86,124"></path>
+  </g>
+  <g class="drift">
+    <g class="flip">
+      <path class="lace" pathLength="3" d="M128.7,64c-4.9-7.5 -9.7-7.5 -14.6,0s-9.7,7.5 -14.6,0s-9.7-7.5 -14.6,0s-9.7,7.5 -14.6,0s-9.7-7.5 -14.6,0s-9.7,7.5 -14.6,0"></path>
+      <path class="lining" d="M92.9,52.8C104.1,52.8 131,64 155.6,77.5C164.6,82 171.3,85.3 175.8,87.6C160.1,86.4 139.9,82 119.8,71.9C108.6,66.3 99.6,59.6 92.9,52.8Z"></path>
+      <path class="heel" d="M95.1,71.9C97.4,86.4 98.5,99.9 97.4,113.3L102.4,113.3C103,99.9 106.3,86.4 111.9,75.2Z"></path>
+      <path class="body" d="M92.9,52.8C89.5,59.6 89.5,67.4 94,71.9C99.6,73 104.1,74.1 108.6,74.1C126.5,78.6 144.4,93.2 157.8,104.4C164.6,108.8 175.8,111.1 191.4,110C202.6,108.8 209.4,104.4 208.2,98.8C206,93.2 193.7,88.7 175.8,87.6C160.1,86.4 139.9,82 119.8,71.9C108.6,66.3 99.6,59.6 92.9,52.8Z"></path>
+      <path class="sole" d="M94,71.9C99.6,73 104.1,74.1 108.6,74.1C126.5,78.6 144.4,93.2 157.8,104.4C164.6,108.8 175.8,111.1 191.4,110C202.6,108.8 209.4,104.4 208.2,98.8"></path>
+      <path class="gloss" d="M182.5,92C193.7,93.2 201.5,95.4 203.8,99.9M133.2,79.7C142.2,85.3 148.9,90.9 153.4,95.4"></path>
+      <path class="tip" d="M97.4,113.3H102.4"></path>
+    </g>
+  </g>
+  <use class="sp" href="#art-spark" x="20" y="48" width="14" height="14" fill="#FFF6DA"></use>
+  <use class="sp" href="#art-spark" x="206" y="128" width="12" height="12" fill="#FFF6DA"></use>
+  <use class="sp" href="#art-spark" x="180" y="18" width="10" height="10" fill="#FFD27A"></use>
+  <use class="sp" href="#art-spark" x="96" y="112" width="9" height="9" fill="#7EE0FF"></use>
+  <use class="sp" href="#art-spark" x="82" y="34" width="9" height="9" fill="#FF9AD5"></use>
+</svg>
+
+<style>
+  .art-perdido * { transform-box: fill-box; transform-origin: center; }
+  .art-perdido path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .planet { animation: art-perdido-bob 7s ease-in-out infinite; }
+  .ring { stroke: #f2c46d; stroke-width: 2; }
+  .globe { fill: url(#art-night); stroke: #b69cff; stroke-width: 2; }
+  .band { stroke: #b69cff; stroke-width: 1.4; stroke-opacity: 0.5; }
+  .crater { fill: #160c29; stroke: #b69cff; stroke-opacity: 0.6; }
+  .art-perdido .drift, .art-perdido .flip { transform-box: view-box; transform-origin: 150px 82px; }
+  .drift { transform: rotate(-12deg); animation: art-perdido-drift 10s ease-in-out infinite; }
+  .flip { transition: transform 1.3s cubic-bezier(0.5, 0, 0.3, 1); }
+  .lace {
+    stroke: #f2c46d;
+    stroke-width: 2;
+    stroke-dasharray: 2 4;
+    stroke-dashoffset: -1;
+    animation: art-perdido-wave 1.8s linear infinite;
+  }
+  .art-perdido .lining { fill: #1f1238; stroke: #f4eeff; stroke-width: 1.6; }
+  .art-perdido .heel { fill: url(#art-gold); stroke: #f4eeff; stroke-width: 1.6; }
+  .art-perdido .body { fill: url(#art-iris); stroke: #f4eeff; stroke-width: 2.2; }
+  .sole { stroke: #f2c46d; stroke-width: 2.2; }
+  .gloss { stroke: #fff; stroke-width: 2; stroke-opacity: 0.6; }
+  .tip { stroke: #f4eeff; stroke-width: 3; }
+  .shoot { stroke: #fff6da; stroke-width: 1.6; opacity: 0; animation: art-perdido-shoot 6s ease-in infinite 1.5s; }
+  .sp { animation: art-perdido-tw 4s ease-in-out infinite; }
+  .sp:nth-of-type(2) { animation-delay: -1.4s; animation-duration: 4.8s; }
+  .sp:nth-of-type(3) { animation-delay: -2.5s; }
+  .sp:nth-of-type(4) { animation-delay: -0.6s; animation-duration: 5.2s; }
+  .sp:nth-of-type(5) { animation-delay: -3.2s; animation-duration: 3.6s; }
+  .dust circle { animation: art-perdido-dust 5s ease-in-out infinite; }
+  .dust circle:nth-child(2n) { animation-delay: -1.7s; animation-duration: 6s; }
+  .dust circle:nth-child(3n) { animation-delay: -3.1s; }
+  .dust circle:nth-child(4n + 1) { animation-delay: -4.2s; animation-duration: 7s; }
+
+  :global(.art-host:hover) .flip { transform: rotate(-360deg); }
+  :global(.art-host:hover) .lace { animation-duration: 0.8s; }
+  :global(.art-host:hover) .sp { animation-duration: 1.2s; }
+
+  @keyframes art-perdido-drift {
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: translate(-5px, -7px) rotate(6deg); }
+  }
+  @keyframes art-perdido-wave {
+    to { transform: translateX(-29.1px); stroke-dashoffset: 0; }
+  }
+  @keyframes art-perdido-bob {
+    50% { transform: translateY(-4px) rotate(-4deg); }
+  }
+  @keyframes art-perdido-shoot {
+    0% { opacity: 0; transform: translate(0, 0); }
+    4% { opacity: 1; }
+    16%, 100% { opacity: 0; transform: translate(-70px, 35px); }
+  }
+  @keyframes art-perdido-tw {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.55); }
+  }
+  @keyframes art-perdido-dust {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.15; }
+  }
+</style>

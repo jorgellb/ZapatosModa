@@ -1,5 +1,6 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
+import SideArt from '../../components/art/SideArt.astro';
 import SizeConverter from '../../components/tools/SizeConverter';
 import SizeTable from '../../components/tools/SizeTable.astro';
 
@@ -24,6 +25,7 @@ const faq = [
 ---
 
 <ToolLayout
+  art="tallas"
   title="Conversor de tallas de zapatos: EU, UK, US y cm"
   description="Convierte tu talla de calzado entre EU, UK, US y centímetros para mujer, hombre y niño. Mide tu pie o escribe tu talla y mira las tablas completas."
   path="/herramientas/conversor-tallas/"
@@ -76,6 +78,7 @@ const faq = [
   <SizeTable group="infantil" />
 
   <h2>Por qué no coinciden las tallas entre países</h2>
+  <SideArt name="horma" />
   <p>
     Cada sistema nació con una unidad distinta. La talla europea cuenta en "puntos de París" de dos tercios de centímetro sobre el largo de la horma. La británica y la estadounidense cuentan en tercios de pulgada y empiezan desde números distintos, y la estadounidense además separa mujer y hombre. Por eso las equivalencias nunca son exactas y varían de una tabla a otra.
   </p>
@@ -84,6 +87,7 @@ const faq = [
   </p>
 
   <h2>Siguiente paso</h2>
+  <SideArt name="huellas" />
   <p>
     Con tu talla clara, el siguiente paso es saber cómo pisas: haz el <a href="/herramientas/test-pisada/">test de pisada</a> o sigue la ruta completa de los <a href="/pasos/">5 pasos para elegir el mejor calzado</a>.
   </p>

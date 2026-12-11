@@ -1,0 +1,120 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-horma', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <ellipse cx="120" cy="92" rx="112" ry="82" fill="url(#art-glow)"></ellipse>
+  <g class="dust" fill="#FFF6DA">
+    <circle cx="22" cy="56" r="1.1"></circle>
+    <circle cx="36" cy="150" r="0.9"></circle>
+    <circle cx="214" cy="58" r="1.2"></circle>
+    <circle cx="224" cy="138" r="0.9"></circle>
+    <circle cx="128" cy="10" r="1"></circle>
+    <circle cx="18" cy="112" r="0.8"></circle>
+    <circle cx="206" cy="168" r="1"></circle>
+    <circle cx="96" cy="172" r="0.8"></circle>
+    <circle cx="178" cy="22" r="0.9"></circle>
+  </g>
+  <path class="proj" d="M46,84V126M197,84V120"></path>
+  <g class="last">
+    <path class="wood" d="M54,77C47,74 43,66 44,57C45,49 49,44 51,36C53,29 55,23 57,19C58,17.5 60,17 62,17L85,15.5C89,15.5 92,17 95,20C106,31 126,42 150,51C168,57 184,61 192,66C198,70 200,76 197,80C194,84 184,85 172,86C156,87.5 140,88.5 126,86.5C110,84 98,79 84,78C72,77 62,79 54,77Z"></path>
+    <path class="sole" d="M54,77C62,79 72,77 84,78C98,79 110,84 126,86.5C140,88.5 156,87.5 172,86C184,85 194,84 197,80"></path>
+    <ellipse class="top" cx="73.5" cy="16.3" rx="12.6" ry="2.7"></ellipse>
+    <ellipse class="hole" cx="72.5" cy="16.3" rx="3.8" ry="1.3"></ellipse>
+    <path class="grain" d="M54,42C78,46 106,55 138,64M52,60C80,63 118,70 170,77"></path>
+    <path class="sheen" d="M100,27C114,37 132,45 150,51"></path>
+  </g>
+  <path class="fill" d="M46,132.5C46,123.5 53,118.5 64,118.5C80,118.5 92,123 108,122C126,121 137,109 154,108C176,107 196,112 196,124C196,138 184,152 164,154C146,155 128,150 112,148C94,146 78,147 64,147C53,147 46,142 46,132.5Z"></path>
+  <path class="o o-w" d="M46,132.8C46,122 53,116 64,116C80,116 92,121.4 108,120.2C126,119 137,104.6 154,103.4C176,102.2 196,108.2 196,122.6C196,139.4 184,156.2 164,158.6C146,159.8 128,153.8 112,151.4C94,149 78,150.2 64,150.2C53,150.2 46,144.2 46,132.8Z"></path>
+  <path class="o o-n" d="M46,132.2C46,125 53,121 64,121C80,121 92,124.6 108,123.8C126,123 137,113.4 154,112.6C176,111.8 196,115.8 196,125.4C196,136.6 184,147.8 164,149.4C146,150.2 128,146.2 112,144.6C94,143 78,143.8 64,143.8C53,143.8 46,139.8 46,132.2Z"></path>
+  <path class="o o-m" d="M46,132.5C46,123.5 53,118.5 64,118.5C80,118.5 92,123 108,122C126,121 137,109 154,108C176,107 196,112 196,124C196,138 184,152 164,154C146,155 128,150 112,148C94,146 78,147 64,147C53,147 46,142 46,132.5Z"></path>
+  <path class="arrow a-top" d="M158,92V102M154.5,98.5L158,102L161.5,98.5"></path>
+  <path class="arrow a-bot" d="M158,170V160M154.5,163.5L158,160L161.5,163.5"></path>
+  <use class="sp" href="#art-spark" x="14" y="14" width="13" height="13" fill="#FFF6DA"></use>
+  <use class="sp" href="#art-spark" x="208" y="26" width="15" height="15" fill="#FFF6DA"></use>
+  <use class="sp" href="#art-spark" x="212" y="96" width="10" height="10" fill="#FFD27A"></use>
+  <use class="sp" href="#art-spark" x="14" y="80" width="10" height="10" fill="#7EE0FF"></use>
+</svg>
+
+<style>
+  .art-horma * { transform-box: fill-box; transform-origin: center; }
+  .proj { fill: none; stroke: #b69cff; stroke-opacity: 0.45; stroke-width: 1; stroke-dasharray: 2 3; }
+  .last { animation: art-horma-float 6s ease-in-out infinite; }
+  .wood { fill: url(#art-night); stroke: #f4eeff; stroke-width: 2.2; stroke-linejoin: round; }
+  .top { fill: #2b1846; stroke: #f4eeff; stroke-width: 1.6; }
+  .hole { fill: #160c29; stroke: #f2c46d; stroke-width: 1.2; }
+  .grain { fill: none; stroke: #b69cff; stroke-opacity: 0.35; stroke-width: 1; stroke-linecap: round; }
+  .sole { fill: none; stroke: #f2c46d; stroke-width: 1.8; stroke-linecap: round; }
+  .sheen { fill: none; stroke: #fff6da; stroke-opacity: 0.55; stroke-width: 1.5; stroke-linecap: round; }
+  .fill { fill: url(#art-iris); opacity: 0.16; animation: art-horma-width 9s ease-in-out infinite; }
+  .o { fill: none; stroke-width: 1.8; stroke-linejoin: round; transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1); }
+  .art-horma .o { transform-origin: 0% 50%; }
+  .o-n { stroke: #7ee0ff; opacity: 0.4; animation: art-horma-n 9s ease-in-out infinite; }
+  .o-m { stroke: #f2c46d; stroke-width: 2.2; animation: art-horma-m 9s ease-in-out infinite; }
+  .o-w { stroke: #ff9ad5; opacity: 0.4; animation: art-horma-w 9s ease-in-out infinite; }
+  .arrow { fill: none; stroke: #f2c46d; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .a-top { animation: art-horma-top 9s ease-in-out infinite; }
+  .a-bot { animation: art-horma-bot 9s ease-in-out infinite; }
+  .sp { animation: art-horma-tw 4s ease-in-out infinite; }
+  .sp:nth-of-type(2) { animation-delay: -1.3s; }
+  .sp:nth-of-type(3) { animation-delay: -2.6s; animation-duration: 5s; }
+  .sp:nth-of-type(4) { animation-delay: -0.7s; animation-duration: 4.6s; }
+  .dust circle { animation: art-horma-dust 5s ease-in-out infinite; }
+  .dust circle:nth-child(2n) { animation-delay: -1.7s; animation-duration: 6s; }
+  .dust circle:nth-child(3n) { animation-delay: -3.1s; }
+  .dust circle:nth-child(4n + 1) { animation-delay: -4.2s; animation-duration: 7s; }
+
+  :global(.art-host:hover) .o-n { transform: rotate(-6deg); }
+  :global(.art-host:hover) .o-w { transform: rotate(6deg); }
+  :global(.art-host:hover) .o { animation: none; opacity: 1; }
+  :global(.art-host:hover) .sp { animation-duration: 1.2s; }
+
+  @keyframes art-horma-float {
+    50% { transform: translateY(-2.5px); }
+  }
+  @keyframes art-horma-width {
+    10%, 28% { transform: scaleY(0.8); }
+    40%, 52% { transform: scaleY(1); }
+    62%, 80% { transform: scaleY(1.2); }
+    92% { transform: scaleY(1); }
+  }
+  @keyframes art-horma-n {
+    10%, 28% { opacity: 1; }
+    38%, 100% { opacity: 0.3; }
+    0% { opacity: 0.3; }
+  }
+  @keyframes art-horma-m {
+    8%, 30% { opacity: 0.3; }
+    40%, 52% { opacity: 1; }
+    62%, 80% { opacity: 0.3; }
+    92% { opacity: 1; }
+  }
+  @keyframes art-horma-w {
+    0%, 52% { opacity: 0.3; }
+    62%, 80% { opacity: 1; }
+    92%, 100% { opacity: 0.3; }
+  }
+  @keyframes art-horma-top {
+    10%, 28% { transform: translateY(4.6px); }
+    40%, 52% { transform: translateY(0); }
+    62%, 80% { transform: translateY(-4.6px); }
+    92% { transform: translateY(0); }
+  }
+  @keyframes art-horma-bot {
+    10%, 28% { transform: translateY(-4.6px); }
+    40%, 52% { transform: translateY(0); }
+    62%, 80% { transform: translateY(4.6px); }
+    92% { transform: translateY(0); }
+  }
+  @keyframes art-horma-tw {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.55); }
+  }
+  @keyframes art-horma-dust {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.15; }
+  }
+</style>

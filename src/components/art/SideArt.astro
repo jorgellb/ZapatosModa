@@ -1,0 +1,30 @@
+---
+// Ilustración animada pequeña flotando a la derecha de un texto (dentro de .prose).
+import Art from './Art.astro';
+import type { ArtName } from '../../lib/art/art';
+
+interface Props {
+  name: ArtName;
+}
+const { name } = Astro.props;
+---
+
+<div class="side-art art-host" aria-hidden="true"><Art name={name} /></div>
+
+<style>
+  .side-art {
+    float: right;
+    width: 210px;
+    margin: 0.4em 0 12px 28px;
+    padding: 6px;
+    border-radius: 22px;
+    background: radial-gradient(ellipse at 50% 55%, rgba(182, 156, 255, 0.16), transparent 70%);
+  }
+  @media (max-width: 640px) {
+    .side-art {
+      float: none;
+      width: 190px;
+      margin: 0.6em auto 0;
+    }
+  }
+</style>

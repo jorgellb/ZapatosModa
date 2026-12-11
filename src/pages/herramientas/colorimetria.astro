@@ -1,5 +1,6 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
+import SideArt from '../../components/art/SideArt.astro';
 import ColorWheel from '../../components/tools/ColorWheel';
 import SeasonTest from '../../components/tools/SeasonTest';
 import { SEASONS, SEASON_IDS } from '../../lib/tools/color';
@@ -25,6 +26,7 @@ const faq = [
 ---
 
 <ToolLayout
+  art="color"
   title="Colorimetría del calzado: qué zapatos van con tu ropa"
   description="Rueda de color interactiva: toca el color de tu prenda y descubre tres tonos de zapato que combinan. Además, las 4 estaciones y un test de colorimetría personal."
   path="/herramientas/colorimetria/"
@@ -51,6 +53,7 @@ const faq = [
   <p>Tienes ejemplos para cada prenda, del vaquero al traje gris, en la guía <a href="/colores-zapatos-y-ropa/">qué color de zapatos combina con cada color de ropa</a>.</p>
 
   <h2 id="estaciones">Las 4 estaciones de la colorimetría personal</h2>
+  <SideArt name="estaciones" />
   <p>
     La colorimetría personal agrupa a las personas en cuatro estaciones según el subtono de su piel (cálido o frío) y la intensidad de sus rasgos (clara o profunda). Cada estación tiene colores que la favorecen, también en el calzado.
   </p>
@@ -87,6 +90,7 @@ const faq = [
   </div>
 
   <h2>Siguiente paso</h2>
+  <SideArt name="huellas" />
   <p>
     Con los colores claros, toca acertar con la forma: mira los <a href="/tipos-de-horma/">tipos de horma</a> y los <a href="/materiales-del-calzado/">materiales del calzado</a>, o sigue los <a href="/pasos/">5 pasos para elegir el mejor calzado</a>.
   </p>

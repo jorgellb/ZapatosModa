@@ -3,28 +3,35 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { SITE } from '../../config/site';
 import { breadcrumbLd } from '../../lib/seo/jsonld';
+import Art from '../../components/art/Art.astro';
+import HeadArt from '../../components/art/HeadArt.astro';
+import type { ArtName } from '../../lib/art/art';
 
-const tools = [
+const tools: { href: string; eyebrow: string; title: string; text: string; art: ArtName }[] = [
   {
     href: '/herramientas/conversor-tallas/',
+    art: 'tallas',
     eyebrow: 'Tallas',
     title: 'Conversor de tallas',
     text: 'Del largo de tu pie a tu talla EU, UK y US, para mujer, hombre y niño. Con tablas completas.',
   },
   {
     href: '/herramientas/colorimetria/',
+    art: 'color',
     eyebrow: 'Color',
     title: 'Rueda de colorimetría',
     text: 'Toca el color de tu prenda y te proponemos tres zapatos que combinan. Incluye el test de tu estación.',
   },
   {
     href: '/herramientas/test-pisada/',
+    art: 'pisada',
     eyebrow: 'Pisada',
     title: 'Test de pisada',
     text: 'Cinco preguntas para saber si tu pisada es neutra, pronadora o supinadora y qué zapatilla buscar.',
   },
   {
     href: '/pasos/',
+    art: 'brujula',
     eyebrow: 'Ruta completa',
     title: '5 pasos para elegir calzado',
     text: 'Medir, pisada, uso, colores y horma: el recorrido completo, con una herramienta o guía en cada paso.',
@@ -47,16 +54,21 @@ const crumbs = [
 >
   <div class="container hub">
     <Breadcrumbs items={crumbs} />
-    <header>
-      <p class="eyebrow">Herramientas</p>
-      <h1>Herramientas para <span class="holo">elegir bien.</span></h1>
-      <p class="lead">Gratis, sin registro y pensadas para el móvil. Cada una te da una respuesta concreta y te explica el porqué.</p>
-    </header>
+    <HeadArt name="huellas">
+      <header>
+        <p class="eyebrow">Herramientas</p>
+        <h1>Herramientas para <span class="holo">elegir bien.</span></h1>
+        <p class="lead">Gratis, sin registro y pensadas para el móvil. Cada una te da una respuesta concreta y te explica el porqué.</p>
+      </header>
+    </HeadArt>
     <ul class="tools">
       {
         tools.map((t) => (
           <li>
-            <a href={t.href}>
+            <a class="tilt art-host" href={t.href}>
+              <span class="tool-art" aria-hidden="true">
+                <Art name={t.art} />
+              </span>
               <span class="eyebrow">{t.eyebrow}</span>
               <h2>{t.title}</h2>
               <p>{t.text}</p>
@@ -100,13 +112,19 @@ const crumbs = [
       radial-gradient(circle at 100% 0%, rgba(182, 156, 255, 0.16), transparent 50%),
       rgba(31, 18, 56, 0.55);
     text-decoration: none;
-    transition:
-      border-color 0.25s ease,
-      transform 0.25s ease;
   }
-  .tools a:hover {
-    border-color: rgba(242, 196, 109, 0.5);
-    transform: translateY(-2px);
+  .tool-art {
+    display: grid;
+    place-items: center;
+    height: 190px;
+    margin: -8px -6px 10px;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at 50% 60%, rgba(182, 156, 255, 0.16), transparent 70%);
+  }
+  .tool-art :global(.art) {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
   }
   .tools h2 {
     margin: 12px 0 10px;

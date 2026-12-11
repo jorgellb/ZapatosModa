@@ -1,0 +1,128 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-cosido', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <ellipse cx="124" cy="100" rx="110" ry="74" fill="url(#art-glow)"></ellipse>
+  <g class="dust" fill="#FFF6DA">
+    <circle cx="70" cy="22" r="1"></circle>
+    <circle cx="112" cy="40" r="0.8"></circle>
+    <circle cx="226" cy="62" r="1.1"></circle>
+    <circle cx="16" cy="96" r="0.9"></circle>
+    <circle cx="30" cy="160" r="1"></circle>
+    <circle cx="120" cy="166" r="0.8"></circle>
+    <circle cx="214" cy="162" r="1.1"></circle>
+    <circle cx="176" cy="16" r="0.9"></circle>
+  </g>
+  <ellipse cx="126" cy="143" rx="94" ry="5" fill="#0d0618" opacity="0.55"></ellipse>
+  <g class="spool">
+    <circle class="flange" cx="36" cy="38" r="13"></circle>
+    <circle cx="36" cy="38" r="9.4" fill="url(#art-gold)"></circle>
+    <circle class="ring" cx="36" cy="38" r="6.2"></circle>
+    <circle class="core" cx="36" cy="38" r="2.6"></circle>
+    <path class="pins" d="M36,26.8v0M36,49.2v0M24.8,38h0M47.2,38h0"></path>
+  </g>
+  <path class="strand" d="M45,40C62,42 74,52 80,66"></path>
+  <path class="upper" d="M36,118C31,104 32,92 40,82C52,84 66,88 80,88C86,88 90,86 94,84L120,71C124,69 128,68 131,69C150,77 172,89 194,98C208,104 217,112 217,121L214,130L150,134L72,120L36,120Z"></path>
+  <path class="shine" d="M193,102C202,106 209,111 212,117"></path>
+  <path class="tongue" d="M118,72C119,66 125,63 132,64.5C133.5,65 133,67.6 131,69"></path>
+  <path class="seam" d="M185,94C177,105 175,117 177,128M95,87.5C97,100 94,111 87,119M40,96C54,97 66,105 72,117"></path>
+  <path class="topstitch" d="M42,86C54,88 68,92 82,92C88,92 92,90 96,88"></path>
+  <path class="eyelets" d="M97,85h0M105,81h0M113,77h0"></path>
+  <path class="lace" d="M120,72C113,64 108,70 113,72C116,73 118,72.4 120,72C126,63 133,68 128,71.5C125.5,73 122,72.6 120,72L115.5,81M120,72L123,81"></path>
+  <path class="heel" d="M36,125H70L67.5,140H38.5ZM38,136.4H67.8"></path>
+  <path class="sole" d="M34,116L72,117C96,118 124,128 150,131C172,133 196,130 208,127C214,126 220,127 219,131.5C218,135 214,136 208,136C190,137 170,140 150,140C126,140 100,130 72,125L34,125C32,122 32,118 34,116Z"></path>
+  <path class="glow" d="M74,120.6C98,121.4 124,130.8 150,134.2C172,136.2 194,133.6 208,130.6"></path>
+  <path class="stitch" d="M74,120.6C98,121.4 124,130.8 150,134.2C172,136.2 194,133.6 208,130.6"></path>
+  <path class="cover" pathLength="100" d="M72.5,120.5L74,120.6C98,121.4 124,130.8 150,134.2C172,136.2 194,133.6 208,130.6l1.8-.4"></path>
+  <g class="travel">
+    <g class="bob">
+      <path class="thread" d="M-12.2,-33.8C-20.8,-40.3 -32.5,-28.6 -27.3,-15.6C-24.1,-7.8 -18.2,-2.6 -15.6,0"></path>
+      <path class="needle" d="M0.4,0.8L-10.4,-36.9C-11.2,-40 -15.1,-39.3 -14.3,-36.1Z"></path>
+      <path class="eye" d="M-12.5,-35.6L-11.6,-32.4"></path>
+    </g>
+  </g>
+  <use class="sp" href="#art-spark" x="196" y="26" width="15" height="15" fill="#FFF6DA"></use>
+  <use class="sp" href="#art-spark" x="150" y="44" width="10" height="10" fill="#FFD27A"></use>
+  <use class="sp" href="#art-spark" x="218" y="84" width="11" height="11" fill="#FFF6DA"></use>
+</svg>
+
+<style>
+  .art-cosido * { transform-box: fill-box; transform-origin: center; }
+  .art-cosido path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .flange { fill: #2b1846; stroke: #f4eeff; stroke-width: 1.8; }
+  .ring { fill: none; stroke: #a8772c; stroke-width: 1; }
+  .core { fill: #160c29; stroke: #f4eeff; }
+  .pins { stroke: #f2c46d; stroke-width: 2.4; }
+  .spool { animation: art-cosido-spin 3s linear infinite; }
+  .strand { stroke: #f2c46d; stroke-width: 1.1; stroke-dasharray: 3 3; stroke-opacity: 0.7; }
+  .art-cosido .upper { fill: url(#art-night); stroke: #f4eeff; stroke-width: 2.2; }
+  .art-cosido .tongue { fill: #2b1846; stroke: #f4eeff; stroke-width: 1.6; }
+  .shine { stroke: #fff6da; stroke-width: 2.2; stroke-opacity: 0.45; }
+  .art-cosido .stitch, .art-cosido .glow { stroke-linecap: butt; }
+  .seam { stroke: #f4eeff; stroke-width: 1.4; stroke-opacity: 0.85; }
+  .topstitch { stroke: #b69cff; stroke-width: 1; stroke-dasharray: 1.6 1.8; }
+  .eyelets { stroke: #f2c46d; stroke-width: 3; }
+  .lace { stroke: #f2c46d; stroke-width: 1.4; }
+  .art-cosido .heel { fill: #1f1238; stroke: #f4eeff; stroke-width: 2; }
+  .art-cosido .sole { fill: #2b1846; stroke: #f4eeff; stroke-width: 2; }
+  .stitch { stroke: #f2c46d; stroke-width: 1.6; stroke-dasharray: 2.2 2; animation: art-cosido-fade 9s linear infinite; }
+  .glow { stroke: #ffd27a; stroke-width: 3.6; opacity: 0; transition: opacity 0.4s; }
+  .art-cosido .cover { stroke: #2b1846; stroke-width: 5.2; stroke-linecap: butt; stroke-dasharray: 100 100; stroke-dashoffset: -100; animation: art-cosido-sew 9s linear infinite; }
+  .travel { transform: translate(208px, 130.6px); animation: art-cosido-travel 9s linear infinite; }
+  .bob { animation: art-cosido-bob 0.45s ease-in-out infinite; }
+  .art-cosido .needle { fill: #f4eeff; }
+  .eye { stroke: #2b1846; stroke-width: 0.9; }
+  .thread { stroke: #f2c46d; stroke-width: 1.3; }
+  .sp { animation: art-cosido-tw 4s ease-in-out infinite; }
+  .sp:nth-of-type(2) { animation-delay: -1.4s; animation-duration: 4.8s; }
+  .sp:nth-of-type(3) { animation-delay: -2.5s; }
+  .dust circle { animation: art-cosido-dust 5s ease-in-out infinite; }
+  .dust circle:nth-child(2n) { animation-delay: -1.7s; animation-duration: 6s; }
+  .dust circle:nth-child(3n) { animation-delay: -3.1s; }
+
+  :global(.art-host:hover) .travel,
+  :global(.art-host:hover) .cover,
+  :global(.art-host:hover) .stitch { animation-duration: 3.6s; }
+  :global(.art-host:hover) .bob { animation-duration: 0.18s; }
+  :global(.art-host:hover) .spool { animation-duration: 0.9s; }
+  :global(.art-host:hover) .glow { opacity: 0.45; }
+  :global(.art-host:hover) .stitch { stroke: #fff6da; }
+
+  @keyframes art-cosido-travel {
+    0% { transform: translate(74px, 120.6px); }
+    12.5% { transform: translate(96.5px, 123.3px); }
+    25% { transform: translate(118.5px, 128.1px); }
+    37.5% { transform: translate(140.6px, 132.7px); }
+    50% { transform: translate(163.1px, 134.9px); }
+    62.5% { transform: translate(185.7px, 134px); }
+    75%, 80% { transform: translate(208px, 130.6px); }
+    88% { transform: translate(150px, 112px); }
+    100% { transform: translate(74px, 120.6px); }
+  }
+  @keyframes art-cosido-sew {
+    0% { stroke-dashoffset: 0; }
+    75%, 100% { stroke-dashoffset: -100; }
+  }
+  @keyframes art-cosido-fade {
+    0%, 84% { opacity: 1; }
+    94%, 100% { opacity: 0; }
+  }
+  @keyframes art-cosido-bob {
+    50% { transform: translateY(-5px); }
+  }
+  @keyframes art-cosido-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes art-cosido-tw {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.55); }
+  }
+  @keyframes art-cosido-dust {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.15; }
+  }
+</style>

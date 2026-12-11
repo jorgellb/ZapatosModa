@@ -2,6 +2,8 @@
 import { CATEGORIES } from '../config/site';
 import { readingMinutes } from '../lib/content/reading';
 import type { Article } from '../lib/content/queries';
+import Art from './art/Art.astro';
+import { artFor } from '../lib/art/art';
 
 interface Props {
   article: Article;
@@ -12,9 +14,11 @@ const { data } = article;
 const category = CATEGORIES.find((c) => c.id === data.category);
 const minutes = readingMinutes(article.body ?? '');
 const sponsored = Boolean(data.sponsored);
+const art = artFor(data.category, data.art);
 ---
 
-<article class:list={['card', { spon: sponsored }]}>
+<article class:list={['card', 'tilt', 'art-host', { spon: sponsored }]}>
+  <div class="card-art" aria-hidden="true"><Art name={art} /></div>
   <p class="eyebrow">{sponsored ? 'Patrocinado' : category?.label}</p>
   <h3><a href={`/${article.id}/`}>{data.title}</a></h3>
   <p class="meta">{sponsored ? `Contenido de marca · ${minutes} min` : `${minutes} min de lectura`}</p>
@@ -29,11 +33,19 @@ const sponsored = Boolean(data.sponsored);
     border-radius: 24px;
     background: rgba(22, 12, 41, 0.55);
     border: 1px solid var(--line);
-    transition: border-color 0.25s ease, transform 0.25s ease;
   }
-  .card:hover {
-    border-color: rgba(244, 238, 255, 0.32);
-    transform: translateY(-2px);
+  .card-art {
+    display: grid;
+    place-items: center;
+    height: 150px;
+    margin: -10px -8px 14px;
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 50% 60%, rgba(182, 156, 255, 0.14), transparent 70%);
+  }
+  .card-art :global(.art) {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
   }
   .card .eyebrow {
     font-size: 11px;

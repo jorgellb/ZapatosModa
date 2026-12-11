@@ -1,0 +1,100 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-arco', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <ellipse cx="118" cy="96" rx="106" ry="74" fill="url(#art-glow)"></ellipse>
+  <g class="dust" fill="#FFF6DA">
+    <circle cx="22" cy="40" r="1.2"></circle><circle cx="136" cy="18" r="1"></circle><circle cx="224" cy="30" r="1.1"></circle><circle cx="226" cy="104" r="1.2"></circle><circle cx="196" cy="164" r=".9"></circle><circle cx="40" cy="166" r="1"></circle><circle cx="16" cy="120" r=".9"></circle><circle cx="118" cy="164" r="1"></circle>
+  </g>
+  <path d="M14 147H226" stroke="#F4EEFF" stroke-opacity=".35" stroke-linecap="round"></path>
+  <ellipse class="hglow" cx="116" cy="140" rx="92" ry="18" fill="url(#art-glow-gold)"></ellipse>
+  <g class="ins">
+    <path d="m40 134c2 4.5 6 6 12 6l16 0c14-11 28-14 40-13c14 1 29 6 44 13l36 0c4 0 6 2 4 4.5c-1 1.5-3 2-6 2l-140 0c-6 0-9-3.5-9-7.5c0-2.5 1.5-5.5 3-5z" fill="url(#art-gold)" stroke="#FFF6DA" stroke-width="1.3" stroke-linejoin="round"></path>
+    <path d="M158 143.5H184" stroke="#1F1238" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 4"></path>
+  </g>
+  <g class="foot">
+    <path d="m152 140l24 0c8 0 14-.4 17-3.4c2.6-2.6 2.4-8-2-10.6c-3-1.8-8-2.4-14-2.4c-6 0-12-1.2-18-3.6c-12-5.2-25-11.2-37-16.5c-8-3-13-5.5-17-9.5c-4-4-6-9-7-16c-1-16-1.5-28-1.5-38c-12.5 3-26.5 3-38.5 0c.5 14 .5 26-2 38c-2 12-6 22-10 28c-6 6-9 14-8 21c1 7 6 13 14 13l16 0c14-11 28-14 40-13c14 1 29 6 44 13z" fill="#1F1238"></path>
+    <path class="flesh" d="m66 140c14-12.5 30-15.5 42-14.5c14 1 30 6 46 14.5z" fill="#1F1238"></path>
+    <g class="ln">
+      <path d="m96.5 40c0 10 .5 22 1.5 38c1 7 3 12 7 16c4 4 9 6.5 17 9.5c12 5.3 25 11.3 37 16.5c6 2.4 12 3.6 18 3.6c6 0 11 .6 14 2.4c4.4 2.6 4.6 8 2 10.6c-3 3-9 3.4-17 3.4l-24 0m-94-100c.5 14 .5 26-2 38c-2 12-6 22-10 28c-6 6-9 14-8 21c1 7 6 13 14 13l16 0" stroke-width="2.2"></path>
+      <path class="arch" d="m68 140c14-11 28-14 40-13c14 1 29 6 44 13" stroke-width="2.2"></path>
+      <path class="flat" d="m68 140c14-2.4 28-3.4 40-3.2c14 .2 29 1.4 44 3.2" stroke-width="2.2"></path>
+      <path d="m73 98c-1-8 5-12 11-9m97 37.6c4-.1 7.5.7 9 2.9" stroke-opacity=".6" stroke-width="1.3"></path>
+      <path d="m96.5 40c-12.5 3-26.5 3-38.5 0" stroke="#F2C46D" stroke-width="1.6" stroke-dasharray="0 4.4"></path>
+    </g>
+  </g>
+  <g class="click" fill="#FFF6DA"><use href="#art-spark" x="100" y="112" width="15" height="15"></use></g>
+  <g class="hs" fill="#FFF6DA">
+    <g><use href="#art-spark" x="128" y="124" width="10" height="10"></use></g>
+    <g><use href="#art-spark" x="60" y="128" width="8" height="8"></use></g>
+    <g><use href="#art-spark" x="186" y="128" width="9" height="9"></use></g>
+  </g>
+  <g class="sp" fill="#FFF6DA">
+    <g><use href="#art-spark" x="148" y="34" width="13" height="13"></use></g>
+    <g><use href="#art-spark" x="200" y="62" width="10" height="10"></use></g>
+    <g><use href="#art-spark" x="20" y="74" width="9" height="9"></use></g>
+    <g><use href="#art-spark" x="176" y="14" width="8" height="8"></use></g>
+  </g>
+</svg>
+
+<style>
+  .ln path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ln path:not([stroke]) { stroke: #f4eeff; }
+  .ins, .foot, .flesh, .arch, .flat, .click { animation: 8s ease-in-out infinite; }
+  .ins { animation-name: art-arco-ins; }
+  .foot { animation-name: art-arco-foot; }
+  .flesh { opacity: 0; animation-name: art-arco-flesh; }
+  .arch, .flat { transform-box: fill-box; transform-origin: 50% 100%; animation-name: art-arco-arch; }
+  .flat { opacity: 0; animation-name: art-arco-flat; }
+  .click { opacity: 0; animation-name: art-arco-click; }
+  .click, .sp g, .hs g { transform-box: fill-box; transform-origin: center; }
+  .hglow { opacity: 0; }
+  .dust circle { animation: art-arco-tw 4s ease-in-out infinite; }
+  .dust circle:nth-child(2n) { animation-duration: 5.4s; animation-delay: -2s; }
+  .dust circle:nth-child(3n) { animation-delay: -3.1s; }
+  .sp g { animation: art-arco-sp 4.6s ease-in-out infinite; }
+  .sp g:nth-child(2) { animation-delay: -1.5s; }
+  .sp g:nth-child(3) { animation-delay: -3s; }
+  .sp g:nth-child(4) { animation-delay: -2.2s; }
+  .hs g { opacity: 0; }
+  :global(.art-host:hover) .ins,
+  :global(.art-host:hover) .foot,
+  :global(.art-host:hover) .flesh,
+  :global(.art-host:hover) .flat,
+  :global(.art-host:hover) .click { animation: none; }
+  :global(.art-host:hover) .arch { animation: art-arco-lift 1.8s ease-in-out infinite; }
+  :global(.art-host:hover) .hglow { animation: art-arco-tw 1.4s ease-in-out infinite; }
+  :global(.art-host:hover) .hs g { animation: art-arco-burst 1.2s ease-out infinite; }
+  :global(.art-host:hover) .hs g:nth-child(2) { animation-delay: -0.4s; }
+  :global(.art-host:hover) .hs g:nth-child(3) { animation-delay: -0.8s; }
+  @keyframes art-arco-ins {
+    0%, 6% { transform: translateX(70px); opacity: 0; }
+    14% { opacity: 1; }
+    27% { transform: translateX(-2px); }
+    31%, 86% { transform: none; opacity: 1; }
+    96%, 100% { transform: translateX(70px); opacity: 0; }
+  }
+  @keyframes art-arco-foot {
+    0%, 30% { transform: translateY(6.5px); }
+    38% { transform: translateY(-1.5px); }
+    43%, 82% { transform: none; }
+    90%, 100% { transform: translateY(6.5px); }
+  }
+  @keyframes art-arco-arch {
+    0%, 30%, 92%, 100% { transform: scaleY(0.5); opacity: 0; }
+    42% { transform: scaleY(1.06); opacity: 1; }
+    48%, 76%, 84% { transform: none; opacity: 1; }
+    62% { transform: scaleY(0.92); }
+  }
+  @keyframes art-arco-flat { 0%, 30%, 92%, 100% { opacity: 1; transform: none; } 15% { transform: scaleY(1.7); } 38%, 86% { opacity: 0; } }
+  @keyframes art-arco-flesh { 0%, 30%, 88%, 100% { opacity: 1; } 40%, 84% { opacity: 0; } }
+  @keyframes art-arco-click { 0%, 37% { transform: scale(0); opacity: 0; } 43% { transform: scale(1.3) rotate(45deg); opacity: 1; } 56%, 100% { transform: scale(0); opacity: 0; } }
+  @keyframes art-arco-lift { 50% { transform: scaleY(1.06); } }
+  @keyframes art-arco-tw { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+  @keyframes art-arco-sp { 0%, 100% { transform: scale(0.5); opacity: 0.35; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+  @keyframes art-arco-burst { 0% { transform: scale(0); opacity: 0; } 30% { transform: scale(1.3) rotate(60deg); opacity: 1; } 100% { transform: translateY(-8px) scale(0) rotate(140deg); opacity: 0; } }
+</style>

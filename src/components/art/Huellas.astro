@@ -1,0 +1,85 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-huellas', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="art-huellas-fp" viewBox="-7 -15 14 30">
+      <path d="m0 15c-3 0-4.8-2.5-4.6-5.5c.2-3.5-.8-6.5-1-9.5c-.2-3-.2-6 2-7.6c2.1-1.4 7.1-1.4 9.2.6c1.6 1.6 1.2 5-.6 6.6c-2 1.8-2.8 3.8-1.8 6.8c1 2.8.8 6.6-.6 7.8c-.8.6-1.6.8-2.6.8z"></path>
+      <ellipse cx="4.4" cy="-11.8" rx="2" ry="2.6"></ellipse><circle cx="1" cy="-12.6" r="1.35"></circle><circle cx="-1.5" cy="-12" r="1.2"></circle><circle cx="-3.6" cy="-10.8" r="1.05"></circle><circle cx="-5.3" cy="-9.1" r=".95"></circle>
+    </symbol>
+  </defs>
+  <ellipse cx="120" cy="100" rx="106" ry="74" fill="url(#art-glow)"></ellipse>
+  <g class="dust" fill="#FFF6DA">
+    <circle cx="20" cy="30" r="1.2"></circle><circle cx="70" cy="20" r="1"></circle><circle cx="150" cy="22" r="1.1"></circle><circle cx="226" cy="96" r="1.2"></circle><circle cx="180" cy="160" r=".9"></circle><circle cx="96" cy="168" r="1"></circle><circle cx="14" cy="104" r=".9"></circle><circle cx="200" cy="112" r="1"></circle>
+  </g>
+  <path d="M12 166C70 172 50 112 102 106C152 100 126 56 170 52" fill="none" stroke="#F4EEFF" stroke-opacity=".22" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 5"></path>
+  <g class="fp">
+    <use href="#art-huellas-fp" x="-5" y="-10.5" width="10" height="21" style="--i:0" transform="translate(22.7 159.8) rotate(87)"></use>
+    <use href="#art-huellas-fp" x="-5" y="-10.5" width="10" height="21" style="--i:1" transform="translate(59.9 151.8) rotate(34) scale(-1 1)"></use>
+    <use href="#art-huellas-fp" x="-5" y="-10.5" width="10" height="21" style="--i:2" transform="translate(71.6 112.2) rotate(48)"></use>
+    <use href="#art-huellas-fp" x="-5" y="-10.5" width="10" height="21" style="--i:3" transform="translate(112.7 110.6) rotate(75) scale(-1 1)"></use>
+    <use href="#art-huellas-fp" x="-5" y="-10.5" width="10" height="21" style="--i:4" transform="translate(131.7 77.1) rotate(24)"></use>
+    <use href="#art-huellas-fp" x="-5" y="-10.5" width="10" height="21" style="--i:5" transform="translate(163.8 59.6) rotate(76) scale(-1 1)"></use>
+  </g>
+  <g class="dot">
+    <circle cx="41.2" cy="161.3" r="2" style="--i:.5"></circle><circle cx="64.3" cy="131.9" r="2" style="--i:1.5"></circle><circle cx="92.3" cy="107.9" r="2" style="--i:2.5"></circle><circle cx="127.5" cy="95.6" r="2" style="--i:3.5"></circle><circle cx="146.3" cy="63.1" r="2" style="--i:4.5"></circle>
+  </g>
+  <ellipse class="fx sglow" cx="200" cy="48" rx="34" ry="24" fill="url(#art-glow-gold)"></ellipse>
+  <g class="fx shoe" stroke="#F4EEFF" stroke-width="1.1" stroke-linejoin="round">
+    <path d="m180.8 52.8c-1.3-3.9-1.3-8.1.3-10.9c2.1-.7 4.9.7 7.7 1.4c2.1.3 3.1-2.8 4.5-4.9c.8-1.4 3.2-1.7 4.3-.7c2.7 3.5 7.3 7.7 12.9 9.8c4.2 1.4 7.7 1.7 9.8 3.5c1.4 1 1.4 2.8 0 3.1l-.4 1.4h-39.1z" fill="url(#art-gold)"></path>
+    <path d="m180.8 52.8c-1.1-3.2-1.2-6.3-.6-8.8c3.7 1.4 7.9 4.2 10 8.8z" fill="url(#art-iris)" stroke="none"></path>
+    <path d="m180.1 52.8c-1.1 1-1.3 3.4-.2 4.5c.7.6 1.9.7 3.3.7h28.7c3.9 0 7-.7 8.8-1.9c1-.7 1-1.8-.2-1.9c-6.5-.1-12.1.1-18.4-.1c-7-.2-15.4-1.3-22-1.3z" fill="#FFF6DA"></path>
+    <path d="m199.7 41.2l1.6-2.2m1.1 4.5l1.7-2.2m1.1 4.1l1.7-2.2" stroke="#1F1238" stroke-linecap="round"></path>
+  </g>
+  <g class="fx gl" fill="#FFF6DA">
+    <g><use href="#art-spark" x="202" y="14" width="12" height="12"></use></g>
+    <g><use href="#art-spark" x="222" y="36" width="8" height="8"></use></g>
+    <g><use href="#art-spark" x="174" y="28" width="7" height="7"></use></g>
+  </g>
+  <g class="sp" fill="#FFF6DA">
+    <g><use href="#art-spark" x="30" y="52" width="13" height="13"></use></g>
+    <g><use href="#art-spark" x="96" y="36" width="9" height="9"></use></g>
+    <g><use href="#art-spark" x="196" y="130" width="10" height="10"></use></g>
+    <g><use href="#art-spark" x="120" y="146" width="8" height="8"></use></g>
+  </g>
+</svg>
+
+<style>
+  .art-huellas { --T: 6s; --st: 0.6s; }
+  :global(.art-host:hover) .art-huellas { --T: 2.4s; --st: 0.24s; }
+  .fp use, .dot circle, .fx {
+    animation: art-huellas-step var(--T) ease-out infinite;
+    animation-delay: calc(var(--i) * var(--st) - 12s);
+  }
+  .fp use { fill: url(#art-iris); }
+  .dot circle {
+    fill: #f2c46d;
+    stroke: #f2c46d;
+    stroke-opacity: 0.3;
+    stroke-width: 3;
+    animation-name: art-huellas-dot;
+  }
+  .fx { --i: 6; }
+  .shoe { animation-name: art-huellas-shoe; }
+  .sglow { animation-name: art-huellas-glow; }
+  .gl g { animation: inherit; animation-name: art-huellas-dot; }
+  .dot circle, .shoe, .sglow, .gl g, .sp g { transform-box: fill-box; transform-origin: center; }
+  .shoe { transform-origin: 50% 100%; }
+  .dust circle { animation: art-huellas-tw 4s ease-in-out infinite; }
+  .dust circle:nth-child(2n) { animation-duration: 5.4s; animation-delay: -2s; }
+  .dust circle:nth-child(3n) { animation-delay: -3.1s; }
+  .sp g { animation: art-huellas-sp 4.6s ease-in-out infinite; }
+  .sp g:nth-child(2) { animation-delay: -1.5s; }
+  .sp g:nth-child(3) { animation-delay: -3s; }
+  .sp g:nth-child(4) { animation-delay: -2.2s; }
+  @keyframes art-huellas-step { 0%, 100% { opacity: 0.45; } 4% { opacity: 1; } 35% { opacity: 0.55; } }
+  @keyframes art-huellas-dot { 0%, 100% { opacity: 0.5; transform: none; } 4% { opacity: 1; transform: scale(1.9) rotate(45deg); } 12% { opacity: 1; transform: none; } 40% { opacity: 0.6; } }
+  @keyframes art-huellas-shoe { 0%, 14%, 100% { transform: none; } 4% { transform: scale(1.14) rotate(-5deg); } 9% { transform: scale(0.97) rotate(2deg); } }
+  @keyframes art-huellas-glow { 0%, 100% { opacity: 0.35; transform: none; } 5% { opacity: 1; transform: scale(1.3); } 30% { opacity: 0.5; transform: none; } }
+  @keyframes art-huellas-tw { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+  @keyframes art-huellas-sp { 0%, 100% { transform: scale(0.5); opacity: 0.35; } 50% { transform: scale(1) rotate(45deg); opacity: 1; } }
+</style>

@@ -1,5 +1,6 @@
 ---
 import ToolLayout from '../../layouts/ToolLayout.astro';
+import SideArt from '../../components/art/SideArt.astro';
 import GaitTest from '../../components/tools/GaitTest';
 
 const faq = [
@@ -23,6 +24,7 @@ const faq = [
 ---
 
 <ToolLayout
+  art="pisada"
   title="Test de pisada: ¿neutra, pronadora o supinadora?"
   description="Test de pisada orientativo en cinco preguntas: descubre si tu pisada es neutra, pronadora o supinadora y qué tipo de zapatilla y plantilla te conviene buscar."
   path="/herramientas/test-pisada/"
@@ -39,6 +41,7 @@ const faq = [
   </p>
 
   <h2>Qué es la pisada</h2>
+  <SideArt name="arco" />
   <p>
     La pisada es cómo apoya y rueda tu pie desde que el talón toca el suelo hasta que los dedos se despegan. Al apoyar, el pie gira un poco hacia dentro para amortiguar el impacto: eso es la pronación, y es normal.
   </p>
@@ -63,6 +66,7 @@ const faq = [
   </p>
 
   <h2>Y ahora, ¿qué zapato?</h2>
+  <SideArt name="running" />
   <p>
     El resultado del test te dice qué tipo de zapatilla buscar. Para profundizar, lee <a href="/tipos-de-pisada/">pisada pronadora, supinadora o neutra</a>, la guía de <a href="/elegir-zapatillas-running/">cómo elegir zapatillas de running</a> y, si tu huella sale casi completa, la de <a href="/pie-plano-que-zapato/">pie plano</a>. No olvides acertar con la talla en el <a href="/herramientas/conversor-tallas/">conversor de tallas</a>.
   </p>

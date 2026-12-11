@@ -4,6 +4,8 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../config/site';
 import { breadcrumbLd, faqLd, webApplicationLd } from '../lib/seo/jsonld';
+import HeadArt from '../components/art/HeadArt.astro';
+import type { ArtName } from '../lib/art/art';
 import '../styles/prose.css';
 
 interface Props {
@@ -19,9 +21,11 @@ interface Props {
   /** Imagen OG generada en /og/<ogSlug>.png. */
   ogSlug: string;
   faq: { q: string; a: string }[];
+  /** Ilustración animada de la cabecera. */
+  art: ArtName;
 }
 
-const { title, description, path, eyebrow, lead, appName, ogSlug, faq } = Astro.props;
+const { title, description, path, eyebrow, lead, appName, ogSlug, faq, art } = Astro.props;
 const url = `${SITE.url}${path}`;
 const crumbs = [
   { name: 'Inicio', href: '/' },
@@ -38,11 +42,13 @@ const jsonLd = [
 <BaseLayout meta={{ title, description, path, image: `/og/${ogSlug}.png` }} jsonLd={jsonLd}>
   <div class="container tool" data-pagefind-body>
     <Breadcrumbs items={crumbs} />
-    <header class="tool-head">
-      <p class="eyebrow">{eyebrow}</p>
-      <h1>{title}</h1>
-      <p class="lead">{lead}</p>
-    </header>
+    <HeadArt name={art}>
+      <header class="tool-head">
+        <p class="eyebrow">{eyebrow}</p>
+        <h1>{title}</h1>
+        <p class="lead">{lead}</p>
+      </header>
+    </HeadArt>
     <section class="tool-app" aria-label={appName}>
       <slot name="app" />
     </section>

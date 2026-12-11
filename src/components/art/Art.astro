@@ -1,0 +1,16 @@
+---
+// Pinta la ilustración animada que toca por nombre (ver src/lib/art/art.ts). Cada ilustración es un
+// fichero de esta carpeta; una prueba (art.test.ts) comprueba que no falte ninguno.
+import { artComponentFile, type ArtName } from '../../lib/art/art';
+
+interface Props {
+  name: ArtName;
+  class?: string;
+}
+
+const modules = import.meta.glob<{ default: typeof import('./ArtDefs.astro').default }>('./*.astro', { eager: true });
+const { name, class: cls } = Astro.props;
+const Component = modules[`./${artComponentFile(name)}`]?.default;
+---
+
+{Component && <Component class={cls} />}

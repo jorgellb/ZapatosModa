@@ -1,0 +1,85 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-brujula', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <ellipse cx="120" cy="94" rx="96" ry="80" fill="url(#art-glow)"></ellipse>
+  <g class="dust" stroke="#FFF6DA" stroke-linecap="round" stroke-width="2.2">
+    <path d="M30,52h0M212,64h0M64,170h0"></path>
+    <path d="M186,18h0M16,108h0M224,118h0" stroke-width="1.8"></path>
+    <path d="M56,20h0M196,166h0M40,82h0"></path>
+  </g>
+  <ellipse class="nglow" cx="120" cy="22" rx="18" ry="13" fill="url(#art-glow-gold)"></ellipse>
+  <text x="120" y="25.5" text-anchor="middle" fill="#F2C46D" font-size="11" font-weight="600" style="font-family:var(--font-mono)">N</text>
+  <circle cx="120" cy="94" r="62" fill="url(#art-night)" stroke="#F4EEFF" stroke-width="2.4"></circle>
+  <circle class="glint" cx="120" cy="94" r="62" fill="none" stroke="#FFF6DA" stroke-width="2.6" stroke-linecap="round" pathLength="100" stroke-dasharray="7 93"></circle>
+  <circle cx="120" cy="94" r="55" fill="none" stroke="#F4EEFF" stroke-width="4" pathLength="72" stroke-dasharray=".16 .84" opacity=".5"></circle>
+  <circle cx="120" cy="94" r="54.5" fill="none" stroke="#F2C46D" stroke-width="7" pathLength="8" stroke-dasharray=".03 .97" stroke-dashoffset=".015"></circle>
+  <circle cx="120" cy="94" r="49" fill="none" stroke="#F2C46D" stroke-width="1" opacity=".45"></circle>
+  <g stroke="#F2C46D" stroke-linejoin="round">
+    <path d="M120,87L139.8,74.2L127,94L139.8,113.8L120,101L100.2,113.8L113,94L100.2,74.2Z" fill="#1F1238" stroke-width=".8" opacity=".8"></path>
+    <path d="M120,52L125.7,88.3L162,94L125.7,99.7L120,136L114.3,99.7L78,94L114.3,88.3Z" fill="#2B1846" stroke-width="1"></path>
+    <path d="M120,52L125.7,88.3L120,94ZM162,94L125.7,99.7L120,94ZM120,136L114.3,99.7L120,94ZM78,94L114.3,88.3L120,94Z" fill="#F2C46D" stroke="none" opacity=".35"></path>
+  </g>
+  <g fill="#F2C46D" stroke="#160C29" stroke-width="1">
+    <circle cx="182" cy="94" r="2.6"></circle>
+    <circle cx="120" cy="156" r="2.6"></circle>
+    <circle cx="58" cy="94" r="2.6"></circle>
+    <circle class="ndot" cx="120" cy="32" r="3.8" fill="#FFF6DA"></circle>
+  </g>
+  <g class="needle" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M118.4,121L121.6,121L120.6,142L119.4,142Z" fill="url(#art-gold)" stroke="#F4EEFF" stroke-width="1.2"></path>
+    <path d="M120,45C124.5,52 131,61 131.5,74C132,86 128.5,98 127.6,108C127,117 125,125 120,125C115,125 113,117 112.4,108C111.5,98 108.5,88 108.5,76C108.5,62 115,52 120,45Z" fill="url(#art-iris)" stroke="#F4EEFF" stroke-width="2"></path>
+    <path d="M120,90.5C125.8,91 127,99 126.3,108.5C125.8,116.4 123.6,122 120,122C116.4,122 114.2,116.4 113.7,108.5C113,99 114.2,91 120,90.5Z" fill="#FFF6DA" stroke="#F4EEFF" stroke-width="1.2"></path>
+    <path d="M113.9,99C114.6,93.8 117.2,90.5 120,90.5C122.8,90.5 125.4,93.8 126.1,99C123,96.4 117,96.4 113.9,99Z" fill="#2B1846" opacity=".85"></path>
+    <path d="M116,111C116.3,115.4 117.8,119 120,119C122.2,119 123.7,115.4 124,111" fill="none" stroke="#F2C46D" stroke-width="1" stroke-dasharray="1.2 1.4"></path>
+    <path d="M119.4,49C116.4,56 113.2,64 112.6,74" fill="none" stroke="#FFF" stroke-width="1.6" opacity=".7"></path>
+    <circle cx="120" cy="94" r="4.2" fill="url(#art-gold)" stroke="#F4EEFF" stroke-width="1.4"></circle>
+    <circle cx="120" cy="94" r="1.3" fill="#2B1846"></circle>
+  </g>
+  <g class="sp"><use href="#art-spark" x="22" y="24" width="14" height="14" fill="#FFF6DA"></use></g>
+  <g class="sp s2"><use href="#art-spark" x="198" y="30" width="11" height="11" fill="#FF9AD5"></use></g>
+  <g class="sp s3"><use href="#art-spark" x="204" y="138" width="13" height="13" fill="#7EE0FF"></use></g>
+  <g class="sp s4"><use href="#art-spark" x="26" y="136" width="10" height="10" fill="#FFD27A"></use></g>
+</svg>
+
+<style>
+  .dust path { animation: art-brujula-tw 4s ease-in-out infinite; }
+  .dust path + path { animation-duration: 5.5s; animation-delay: -2s; }
+  .dust path + path + path { animation-duration: 6.5s; animation-delay: -3.5s; }
+  .needle { transform-origin: 120px 94px; animation: art-brujula-seek 7s ease-in-out infinite; }
+  .glint { animation: art-brujula-glint 6s linear infinite; }
+  .nglow, .ndot, .sp { transform-box: fill-box; transform-origin: center; }
+  .nglow { opacity: 0.55; animation: art-brujula-pulse 7s ease-in-out infinite; }
+  .ndot { transition: transform 0.4s; }
+  .sp { animation: art-brujula-tw 3.6s ease-in-out infinite; }
+  .s2 { animation-delay: -1.2s; animation-duration: 4.4s; }
+  .s3 { animation-delay: -2.4s; }
+  .s4 { animation-delay: -0.6s; animation-duration: 5s; }
+  :global(.art-host:hover) .needle { animation: art-brujula-spin 2.4s ease-in-out infinite; }
+  :global(.art-host:hover) .nglow { opacity: 1; animation: art-brujula-pulse 1.2s ease-in-out infinite; }
+  :global(.art-host:hover) .ndot { transform: scale(1.6); }
+  @keyframes art-brujula-tw { 50% { opacity: 0.2; } }
+  @keyframes art-brujula-seek {
+    0%, 72%, 100% { transform: rotate(0deg); }
+    8% { transform: rotate(58deg); }
+    20% { transform: rotate(-40deg); }
+    31% { transform: rotate(25deg); }
+    41% { transform: rotate(-14deg); }
+    50% { transform: rotate(8deg); }
+    58% { transform: rotate(-4deg); }
+    65% { transform: rotate(1.5deg); }
+  }
+  @keyframes art-brujula-glint { to { stroke-dashoffset: -100; } }
+  @keyframes art-brujula-pulse {
+    0%, 60%, 100% { transform: scale(1); }
+    80% { transform: scale(1.25); opacity: 1; }
+  }
+  @keyframes art-brujula-spin {
+    0% { transform: rotate(0deg); }
+    55%, 100% { transform: rotate(360deg); }
+  }
+</style>

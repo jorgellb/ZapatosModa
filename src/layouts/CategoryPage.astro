@@ -5,6 +5,8 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { CATEGORIES, SITE, type CategoryId } from '../config/site';
 import { getPublishedArticles } from '../lib/content/queries';
 import { breadcrumbLd } from '../lib/seo/jsonld';
+import HeadArt from '../components/art/HeadArt.astro';
+import { CATEGORY_ART } from '../lib/art/art';
 
 interface Props {
   id: CategoryId;
@@ -25,11 +27,13 @@ const crumbs = [
 >
   <section class="container category">
     <Breadcrumbs items={crumbs} />
-    <header>
-      <p class="eyebrow">Sección</p>
-      <h1>{category.label}</h1>
-      <p class="lead">{category.description}</p>
-    </header>
+    <HeadArt name={CATEGORY_ART[id]}>
+      <header>
+        <p class="eyebrow">Sección</p>
+        <h1>{category.label}</h1>
+        <p class="lead">{category.description}</p>
+      </header>
+    </HeadArt>
     {
       articles.length > 0 ? (
         <div class="cards">

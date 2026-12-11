@@ -1,0 +1,125 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-running', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <ellipse cx="128" cy="92" rx="108" ry="74" fill="url(#art-glow)"></ellipse>
+  <g class="dust" fill="#FFF6DA">
+    <circle cx="96" cy="22" r="1"></circle>
+    <circle cx="150" cy="34" r="0.8"></circle>
+    <circle cx="228" cy="56" r="1.1"></circle>
+    <circle cx="20" cy="40" r="0.9"></circle>
+    <circle cx="30" cy="160" r="1"></circle>
+    <circle cx="120" cy="168" r="0.8"></circle>
+    <circle cx="218" cy="164" r="1.1"></circle>
+    <circle cx="60" cy="30" r="0.8"></circle>
+  </g>
+  <g transform="translate(0 -6)">
+  <g class="speed">
+    <path class="s1" d="M18,76H52"></path>
+    <path class="s2" d="M26,88H50"></path>
+    <path class="s3" d="M20,100H48"></path>
+    <path class="s4" d="M30,112H42"></path>
+  </g>
+  <path class="mark" d="M41,113H49M45,113V138M41,138H49M215,122H223M219,122V138M215,138H223"></path>
+  <ellipse class="shadow" cx="132" cy="144" rx="80" ry="4.5"></ellipse>
+  <g class="lift">
+    <g class="shoe">
+      <g class="up">
+        <path class="upper" d="M60,114C55,106 53,94 56,84C57,78 60,73 64,71C67,70 69,71 71,74C75,80 83,84 92,83.5C98,83 101,78 103,72C105,66 110,63 116,65C130,74 147,88 164,98C178,104 194,107 203,110C210,112.5 214,117 212,121.5C211,124 209,125 206,125L160,124L90,118L60,118Z"></path>
+        <path class="detail" d="M57,96C68,98 76,106 80,115M190,121C193,113 201,110 208,113M72,78.5C79,86 89,89 98,87.5"></path>
+        <path class="stripe" d="M86,116C104,104 126,98 150,97"></path>
+        <path class="lace" d="M116,76l7-6M126,82l7-6M136,88l7-6M146,94l7-6"></path>
+        <path class="vent" d="M168,106L188,110M166,112L192,116"></path>
+      </g>
+      <g class="mid">
+        <path class="foam" d="M58,113C80,115 120,118 160,120.5C180,122 198,121.5 206,122.5C212,123.5 214,127 211,130C206,135 196,137 184,137.5L80,138C68,138 58,137 54,132C50,127 51,118 58,113Z"></path>
+        <path class="flow" d="M64,127C96,124 140,128 196,129"></path>
+      </g>
+      <path class="tread" d="M68,140.5H184"></path>
+    </g>
+  </g>
+  </g>
+  <use class="sp" href="#art-spark" x="186" y="30" width="15" height="15" fill="#FFF6DA"></use>
+  <use class="sp" href="#art-spark" x="132" y="44" width="10" height="10" fill="#7EE0FF"></use>
+  <use class="sp" href="#art-spark" x="222" y="92" width="11" height="11" fill="#FFF6DA"></use>
+  <use class="sp" href="#art-spark" x="16" y="132" width="10" height="10" fill="#FF9AD5"></use>
+</svg>
+
+<style>
+  .art-running * { transform-box: fill-box; transform-origin: center; }
+  .art-running path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .speed path { stroke-width: 2.2; stroke-dasharray: 16 20; animation: art-running-dash 1.6s linear infinite; }
+  .s1 { stroke: #f4eeff; }
+  .speed .s2 { stroke: #7ee0ff; animation-delay: -0.5s; }
+  .speed .s3 { stroke: #ff9ad5; animation-delay: -1.1s; }
+  .speed .s4 { stroke: #b69cff; animation-delay: -0.8s; }
+  .speed { transition: transform 0.5s ease-out; }
+  .art-running .speed { transform-origin: 100% 50%; }
+  .mark { stroke: #f2c46d; stroke-width: 1.4; }
+  .shadow { fill: #0d0618; opacity: 0.6; animation: art-running-shadow 4.2s ease-in-out infinite; }
+  .lift { transition: transform 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .shoe { animation: art-running-hop 4.2s ease-in-out infinite; }
+  .up { animation: art-running-up 4.2s ease-in-out infinite; }
+  .art-running .mid { transform-origin: 50% 100%; }
+  .mid { animation: art-running-squash 4.2s ease-in-out infinite; }
+  .art-running .upper { fill: url(#art-night); stroke: #f4eeff; stroke-width: 2.2; }
+  .detail { stroke: #f4eeff; stroke-width: 1.3; stroke-opacity: 0.8; }
+  .stripe { stroke: #7ee0ff; stroke-width: 3; }
+  .lace { stroke: #f2c46d; stroke-width: 1.6; }
+  .vent { stroke: #b69cff; stroke-width: 1.4; stroke-dasharray: 0 3.6; }
+  .art-running .foam { fill: url(#art-iris); stroke: #f4eeff; stroke-width: 2.2; }
+  .flow { stroke: #fff; stroke-width: 1.4; stroke-opacity: 0.6; }
+  .art-running .tread { stroke: #b69cff; stroke-width: 2.4; stroke-dasharray: 5 3; stroke-linecap: butt; }
+  .sp { animation: art-running-tw 4s ease-in-out infinite; }
+  .sp:nth-of-type(2) { animation-delay: -1.4s; animation-duration: 4.8s; }
+  .sp:nth-of-type(3) { animation-delay: -2.5s; }
+  .sp:nth-of-type(4) { animation-delay: -0.6s; animation-duration: 5.2s; }
+  .dust circle { animation: art-running-dust 5s ease-in-out infinite; }
+  .dust circle:nth-child(2n) { animation-delay: -1.7s; animation-duration: 6s; }
+  .dust circle:nth-child(3n) { animation-delay: -3.1s; }
+
+  :global(.art-host:hover) .lift { transform: translateY(-9px) rotate(-5deg); }
+  :global(.art-host:hover) .speed { transform: scaleX(1.45); }
+  :global(.art-host:hover) .speed path { animation-duration: 0.7s; }
+  :global(.art-host:hover) .shoe,
+  :global(.art-host:hover) .up,
+  :global(.art-host:hover) .mid,
+  :global(.art-host:hover) .shadow { animation-duration: 1.6s; }
+
+  @keyframes art-running-dash {
+    to { stroke-dashoffset: 36; }
+  }
+  @keyframes art-running-hop {
+    0%, 12%, 58%, 100% { transform: translateY(0); }
+    26% { transform: translateY(-7px); }
+    40% { transform: translateY(-13px) rotate(-3deg); }
+  }
+  @keyframes art-running-up {
+    0%, 24%, 58%, 76%, 100% { transform: translateY(0); }
+    12% { transform: translateY(5.5px); }
+    66% { transform: translateY(2.6px); }
+  }
+  @keyframes art-running-squash {
+    0%, 58%, 76%, 100% { transform: scaleY(1); }
+    12% { transform: scaleY(0.78); }
+    24% { transform: scaleY(1.06); }
+    36% { transform: scaleY(1); }
+    66% { transform: scaleY(0.9); }
+  }
+  @keyframes art-running-shadow {
+    0%, 12%, 58%, 100% { transform: scaleX(1); opacity: 0.6; }
+    40% { transform: scaleX(0.72); opacity: 0.3; }
+  }
+  @keyframes art-running-tw {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.25; transform: scale(0.55); }
+  }
+  @keyframes art-running-dust {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.15; }
+  }
+</style>

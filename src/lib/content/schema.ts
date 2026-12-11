@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { CATEGORY_IDS } from '../../config/site';
+import { ART_NAMES } from '../art/art';
 
 export const LINK_RELS = ['sponsored', 'nofollow', 'follow'] as const;
 export type LinkRel = (typeof LINK_RELS)[number];
@@ -14,6 +15,8 @@ export const articleFields = z
     updatedDate: z.coerce.date().optional(),
     cover: z.string().optional(),
     coverAlt: z.string().optional(),
+    /** Ilustración animada de la cabecera y la tarjeta; sin ella se usa la de la sección. */
+    art: z.enum(ART_NAMES).optional(),
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     sponsored: z
       .object({

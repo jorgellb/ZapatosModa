@@ -1,0 +1,118 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-estaciones', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <ellipse cx="120" cy="92" rx="104" ry="72" fill="url(#art-glow)"></ellipse>
+  <g class="dust" stroke="#FFF6DA" stroke-linecap="round" stroke-width="2.2">
+    <path d="M24,30h0M206,26h0M62,160h0"></path>
+    <path d="M150,18h0M228,124h0M14,96h0" stroke-width="1.8"></path>
+    <path d="M100,24h0M180,164h0M40,132h0"></path>
+  </g>
+  <ellipse class="orbit" cx="120" cy="94" rx="100" ry="40" transform="rotate(-7 120 94)" fill="none" stroke="#F4EEFF" stroke-width="1" stroke-dasharray="2 4"></ellipse>
+  <g transform="translate(120,94) rotate(-7) scale(1,.4)" stroke="#F4EEFF" stroke-width="1.4">
+    <g class="o" style="--k:0">
+      <g class="c" transform="translate(100,0)">
+        <g transform="scale(1,2.5)">
+          <path d="M-9.8,6.9A12,12 0 0 1 9.8,-6.9Z" fill="#D9D6E3"></path>
+          <path d="M-9.8,6.9A12,12 0 0 0 9.8,-6.9Z" fill="#B98BB5"></path>
+          <g class="ss"><use href="#art-spark" x="-7" y="-7" width="14" height="14"></use></g>
+        </g>
+      </g>
+    </g>
+    <g class="o" style="--k:1" transform="rotate(90)">
+      <g class="c" transform="translate(100,0) rotate(-90) scale(1.2)">
+        <g transform="scale(1,2.5)">
+          <path d="M-9.8,6.9A12,12 0 0 1 9.8,-6.9Z" fill="#FF8A70"></path>
+          <path d="M-9.8,6.9A12,12 0 0 0 9.8,-6.9Z" fill="#D2A46C"></path>
+          <g class="ss"><use href="#art-spark" x="-7" y="-7" width="14" height="14"></use></g>
+        </g>
+      </g>
+    </g>
+    <g class="o" style="--k:2" transform="rotate(180)">
+      <g class="c" transform="translate(100,0) rotate(-180)">
+        <g transform="scale(1,2.5)">
+          <path d="M-9.8,6.9A12,12 0 0 1 9.8,-6.9Z" fill="#120A1F"></path>
+          <path d="M-9.8,6.9A12,12 0 0 0 9.8,-6.9Z" fill="#E0306E"></path>
+          <g class="ss"><use href="#art-spark" x="-7" y="-7" width="14" height="14"></use></g>
+        </g>
+      </g>
+    </g>
+    <g class="o" style="--k:3" transform="rotate(270)">
+      <g class="c" transform="translate(100,0) rotate(-270) scale(.78)" opacity=".7">
+        <g transform="scale(1,2.5)">
+          <path d="M-9.8,6.9A12,12 0 0 1 9.8,-6.9Z" fill="#B5652B"></path>
+          <path d="M-9.8,6.9A12,12 0 0 0 9.8,-6.9Z" fill="#8A9A44"></path>
+          <g class="ss"><use href="#art-spark" x="-7" y="-7" width="14" height="14"></use></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <ellipse cx="120" cy="109" rx="50" ry="6" fill="url(#art-glow-gold)"></ellipse>
+  <g class="shoe">
+    <g transform="translate(71.5,65.2) scale(.96)" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5">
+      <path d="M2.5,39.6L76,39.6L76,41C68,41.3 62,44 55,44L10,44C5,44 2.5,42.5 2.5,39.6Z" fill="url(#art-gold)" stroke="#F4EEFF"></path>
+      <path d="M76,39.6L99,39.6L98.5,44L77,44Z" fill="url(#art-gold)" stroke="#F4EEFF"></path>
+      <path d="M77,42L98.6,42" stroke="#2B1846" stroke-width="1"></path>
+      <path d="M3,40C-.5,36.5 .5,30 9,28.6C19,27.2 30,25.6 40,22C44,20.5 47,19.3 50,19C62,15.5 84,15.5 97,21C100,25 100.5,33 99,39.5Z" fill="url(#art-night)" stroke="#F4EEFF" stroke-width="2.2"></path>
+      <path d="M50,19C62,15.5 84,15.5 97,21C88,25 72,26 62,24.5C56,23.5 52,21.5 50,19Z" fill="#120A1F" stroke="#F4EEFF" stroke-width="1.6"></path>
+      <path d="M86,17.2C91,17.8 94.5,19.2 97,21C93.5,22.6 90,23.6 86.5,24Z" fill="#2B1846"></path>
+      <path d="M7,38.2L36,38.2M58,38.2L96,38.2" stroke="#F2C46D" stroke-width="1" stroke-dasharray="1.4 1.8" opacity=".7"></path>
+      <path d="M88,24.2C86,30 86.5,35 88.5,39.4" fill="none" stroke="#F4EEFF" opacity=".35"></path>
+      <path d="M37,23.2C39,29 40.5,34.5 42,39.6L54,39.6C52.5,33 50.5,26 48,19.7Z" fill="#3A2160" stroke="#F2C46D" stroke-width="1.4"></path>
+      <path d="M39.5,26.4C42.5,24.6 45.5,23.6 48.6,23.8C45.6,25.6 42.6,26.6 39.5,26.4Z" fill="#120A1F" stroke="#F2C46D" stroke-width="1.2"></path>
+      <path d="M4.6,35C8,31 18,29.2 28,27.4C32,26.7 34.5,25.2 36.6,24.2" fill="none" stroke="#F2C46D" stroke-width="1.3" stroke-dasharray="1.6 2.2"></path>
+      <path d="M9,32.6C15,31 20,30.2 25,29.6" fill="none" stroke="#FFF6DA" stroke-width="1.6" opacity=".45"></path>
+    </g>
+  </g>
+  <g class="sp"><use href="#art-spark" x="196" y="34" width="14" height="14" fill="#FFF6DA"></use></g>
+  <g class="sp s2"><use href="#art-spark" x="30" y="50" width="11" height="11" fill="#FFD27A"></use></g>
+  <g class="sp s3"><use href="#art-spark" x="206" y="140" width="10" height="10" fill="#FF9AD5"></use></g>
+  <g class="sp s4"><use href="#art-spark" x="26" y="146" width="12" height="12" fill="#7EE0FF"></use></g>
+</svg>
+
+<style>
+  .art-estaciones { --T: 22s; }
+  :global(.art-host:hover) .art-estaciones { --T: 6s; }
+  .dust path { animation: art-estaciones-tw 4s ease-in-out infinite; }
+  .dust path + path { animation-duration: 5.5s; animation-delay: -2s; }
+  .dust path + path + path { animation-duration: 6.5s; animation-delay: -3.5s; }
+  .o, .c {
+    animation: art-estaciones-orbit var(--T) linear infinite;
+    animation-delay: calc(var(--k) * var(--T) * -0.25);
+  }
+  .c { animation-name: art-estaciones-counter; }
+  .orbit { animation: art-estaciones-dash 3s linear infinite; }
+  .shoe { animation: art-estaciones-bob 5s ease-in-out infinite; }
+  .sp, .ss { transform-box: fill-box; transform-origin: center; }
+  .sp { animation: art-estaciones-spark 3.8s ease-in-out infinite; }
+  .s2 { animation-delay: -1.3s; animation-duration: 4.6s; }
+  .s3 { animation-delay: -2.4s; }
+  .s4 { animation-delay: -0.7s; animation-duration: 5.2s; }
+  .ss { opacity: 0; fill: #FFF6DA; stroke: none; }
+  :global(.art-host:hover) .ss { animation: art-estaciones-fly 0.9s ease-out infinite; }
+  :global(.art-host:hover) .orbit { stroke-opacity: 0.9; }
+  @keyframes art-estaciones-tw { 50% { opacity: 0.2; } }
+  @keyframes art-estaciones-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes art-estaciones-counter {
+    0% { transform: translate(100px, 0) rotate(0deg) scale(1); opacity: 1; }
+    25% { transform: translate(100px, 0) rotate(-90deg) scale(1.2); opacity: 1; }
+    50% { transform: translate(100px, 0) rotate(-180deg) scale(1); opacity: 1; }
+    75% { transform: translate(100px, 0) rotate(-270deg) scale(0.78); opacity: 0.7; }
+    100% { transform: translate(100px, 0) rotate(-360deg) scale(1); opacity: 1; }
+  }
+  @keyframes art-estaciones-dash { to { stroke-dashoffset: -12; } }
+  @keyframes art-estaciones-bob { 50% { transform: translateY(-3px); } }
+  @keyframes art-estaciones-spark { 50% { opacity: 0.25; transform: scale(0.55) rotate(45deg); } }
+  @keyframes art-estaciones-fly {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translate(14px, -18px) scale(1.4) rotate(60deg); }
+  }
+</style>

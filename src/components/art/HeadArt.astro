@@ -1,0 +1,76 @@
+---
+// Cabecera con ilustración animada: el texto (slot) a la izquierda y la ilustración flotando a la derecha.
+// En móvil la ilustración queda debajo del texto, más pequeña.
+import Art from './Art.astro';
+import type { ArtName } from '../../lib/art/art';
+
+interface Props {
+  name: ArtName;
+  class?: string;
+}
+const { name, class: cls } = Astro.props;
+---
+
+<div class:list={['head-grid', cls]}>
+  <div class="head-text"><slot /></div>
+  <div class="head-art art-host" aria-hidden="true">
+    <span class="head-halo"></span>
+    <Art name={name} />
+  </div>
+</div>
+
+<style>
+  .head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 32px;
+    align-items: center;
+  }
+  .head-art {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    justify-self: end;
+    animation: head-float 7s ease-in-out infinite;
+  }
+  .head-halo {
+    position: absolute;
+    inset: 4% 8%;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, rgba(182, 156, 255, 0.22), transparent 70%),
+      conic-gradient(from 0deg, rgba(126, 224, 255, 0.16), rgba(255, 154, 213, 0.16), rgba(255, 210, 122, 0.16), rgba(126, 224, 255, 0.16));
+    -webkit-mask: radial-gradient(closest-side, #000 55%, transparent 72%);
+    mask: radial-gradient(closest-side, #000 55%, transparent 72%);
+    animation: head-spin 24s linear infinite;
+  }
+  .head-art :global(.art) {
+    position: relative;
+  }
+  @keyframes head-float {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+  @keyframes head-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @media (max-width: 860px) {
+    .head-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .head-art {
+      max-width: 300px;
+      justify-self: center;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .head-art,
+    .head-halo {
+      animation: none;
+    }
+  }
+</style>

@@ -2,6 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import StepsTrail from '../components/StepsTrail.astro';
+import HeadArt from '../components/art/HeadArt.astro';
+import SideArt from '../components/art/SideArt.astro';
 import Faq from '../components/Faq.astro';
 import { SITE } from '../config/site';
 import { breadcrumbLd, faqLd } from '../lib/seo/jsonld';
@@ -51,11 +53,13 @@ const occasions = [
 >
   <div class="container pasos" data-pagefind-body>
     <Breadcrumbs items={crumbs} />
-    <header>
-      <p class="eyebrow">Paso a paso</p>
-      <h1>5 pasos para elegir <span class="holo">el mejor calzado.</span></h1>
-      <p class="lead">Sigue las huellas. Cada paso es una herramienta o una guía corta, y al final sabes qué zapato buscar y por qué.</p>
-    </header>
+    <HeadArt name="brujula">
+      <header>
+        <p class="eyebrow">Paso a paso</p>
+        <h1>5 pasos para elegir <span class="holo">el mejor calzado.</span></h1>
+        <p class="lead">Sigue las huellas. Cada paso es una herramienta o una guía corta, y al final sabes qué zapato buscar y por qué.</p>
+      </header>
+    </HeadArt>
 
     <section class="route" aria-labelledby="recorrido">
       <h2 id="recorrido" class="visually-hidden">El recorrido</h2>
@@ -64,6 +68,7 @@ const occasions = [
 
     <div class="prose">
       <h2 id="medir">1. Mide tu pie</h2>
+      <SideArt name="medir" />
       <p>
         Todo empieza por la talla, y la talla empieza por una medida. Ponte de pie sobre una hoja, por la tarde y con el calcetín que vayas a usar, y mide del talón al dedo más largo. Mide los dos pies y quédate con el mayor.
       </p>
@@ -72,6 +77,7 @@ const occasions = [
       </p>
 
       <h2 id="pisada">2. Descubre tu pisada</h2>
+      <SideArt name="pisada" />
       <p>
         Cómo apoya tu pie decide qué tipo de suela y de sujeción te conviene, sobre todo en zapatillas para correr o caminar mucho. Con unas zapatillas usadas y una huella mojada puedes orientarte en casa.
       </p>
@@ -80,6 +86,7 @@ const occasions = [
       </p>
 
       <h2 id="uso">3. Define el uso</h2>
+      <SideArt name="running" />
       <p>Un mismo pie necesita zapatos distintos según lo que vaya a hacer. Antes de mirar modelos, piensa para qué los quieres:</p>
       <table>
         <thead>
@@ -94,6 +101,7 @@ const occasions = [
       </p>
 
       <h2 id="colores">4. Elige tus colores</h2>
+      <SideArt name="color" />
       <p>
         El color del zapato puede pasar desapercibido o ser el protagonista. La <a href="/herramientas/colorimetria/">rueda de colorimetría</a> te propone tres tonos para cada color de prenda: complementario, análogo y neutro.
       </p>
@@ -102,6 +110,7 @@ const occasions = [
       </p>
 
       <h2 id="horma">5. Acierta con horma y material</h2>
+      <SideArt name="horma" />
       <p>
         Dos zapatos de la misma talla pueden sentarte muy distinto. La horma decide el ancho, el volumen del empeine y la forma de la puntera; el material, cómo transpira, cómo da de sí y cómo envejece.
       </p>

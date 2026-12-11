@@ -1,0 +1,109 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
+---
+
+<svg class:list={['art', 'art-pasarela', cls]} viewBox="0 0 240 180" aria-hidden="true" focusable="false">
+  <ellipse cx="120" cy="96" rx="100" ry="76" fill="url(#art-glow)"></ellipse>
+  <g class="dust" stroke="#FFF6DA" stroke-linecap="round" stroke-width="2">
+    <path d="M60,22h0M178,30h0M120,14h0"></path>
+    <path d="M86,40h0M152,46h0M8,60h0" stroke-width="1.6"></path>
+    <path d="M232,74h0M44,44h0M196,92h0"></path>
+  </g>
+  <path d="M104,84L136,84L180,170L60,170Z" fill="url(#art-night)" opacity=".9"></path>
+  <path d="M60,170L180,170L180,175L60,175Z" fill="#2B1846" stroke="#F4EEFF" stroke-width="1.4" stroke-linejoin="round" opacity=".8"></path>
+  <ellipse cx="120" cy="84" rx="36" ry="10" fill="url(#art-glow-gold)"></ellipse>
+  <path d="M104,84L60,170L180,170L136,84M98,84L142,84" fill="none" stroke="#F4EEFF" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".8"></path>
+  <path d="M120,88L120,170" stroke="#F2C46D" stroke-width="1.4" stroke-dasharray="5 5" opacity=".6"></path>
+  <path class="lights" d="M64,163L102,88M176,163L138,88" stroke="#FFD27A" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 12"></path>  <g class="beam b1">
+    <path d="M24,20L84,150L132,150Z" fill="#FFF6DA" opacity=".07"></path>
+    <path d="M24,20L96,146L122,146Z" fill="#FFF6DA" opacity=".09"></path>
+    <ellipse cx="108" cy="148" rx="26" ry="6" fill="url(#art-glow-gold)"></ellipse>
+  </g>
+  <g class="beam b2">
+    <path d="M216,20L108,150L156,150Z" fill="#FFF6DA" opacity=".07"></path>
+    <path d="M216,20L118,146L144,146Z" fill="#FFF6DA" opacity=".09"></path>
+    <ellipse cx="132" cy="148" rx="26" ry="6" fill="url(#art-glow-gold)"></ellipse>
+  </g>
+  <g fill="url(#art-night)" stroke="#F4EEFF" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M9,9L19,4L28,18L19,23Z"></path>
+    <path d="M231,9L221,4L212,18L221,23Z"></path>
+  </g>
+  <path d="M19,23L28,18M221,23L212,18" stroke="#FFF6DA" stroke-width="3" stroke-linecap="round"></path>
+  <path d="M86,138L86,152A34,7.5 0 0 0 154,152L154,138Z" fill="url(#art-night)" stroke="#F2C46D" stroke-width="1.6"></path>
+  <path class="shine" d="M100,141L100,156" stroke="#F2C46D" stroke-width="3" stroke-linecap="round" opacity=".55"></path>
+  <ellipse cx="120" cy="138" rx="34" ry="7.5" fill="#2B1846" stroke="#F2C46D" stroke-width="1.6"></ellipse>
+  <g class="hop">
+    <g class="boot">
+      <g transform="translate(97,48) scale(.9)" stroke-linejoin="round" stroke-linecap="round" stroke="#F4EEFF" stroke-width="1.8">
+        <path d="M46,84.5L57,84.5L55.5,100L49,100Z" fill="url(#art-gold)"></path>
+        <path d="M-4,95.6C-5.5,98.5 -3,100 1,100L18,100C27,98.5 37,91 46,86.6L46,84.5C36,88 24,95.5 14,97Z" fill="url(#art-gold)"></path>
+        <path d="M24,3C25,25 26,45 25,58C24.5,67 21,74 13,80C7,84.5 1,87 -3,89.5C-6.5,91.5 -6,95.5 -2,96.2L14,97C24,95.5 36,88 46,84.5L57,84.5C58,78 55,72 52,66C49,58 51,46 53,36C55,24 54,12 51,4C42,1 31,1 24,3Z" fill="url(#art-night)" stroke-width="2.4"></path>
+        <path d="M24,3C31,1 42,1 51,4C44,6.5 31,6.5 24,3Z" fill="#120A1F" stroke-width="1.6"></path>
+        <path d="M24.4,8C33,10 44,10 51.6,8.5" fill="none" stroke="#F2C46D" stroke-width="1.4"></path>
+        <path d="M47,11C49,24 49,38 46.5,50C45,57 45.5,64 48,72" fill="none" stroke="#F2C46D" stroke-width="1.4" stroke-dasharray="1.6 2"></path>
+        <path d="M30,12C31,28 31,44 29.5,56M0,90.6C4,88.6 8,86.4 12,83.6" fill="none" stroke="#FFF6DA" stroke-width="2" opacity=".4"></path>
+        <path d="M49,98L55.7,98" stroke="#2B1846" stroke-width="1"></path>
+      </g>
+    </g>
+  </g>
+  <g class="f f1"><circle cx="16" cy="112" r="7" fill="#FFF" opacity=".3"></circle><use href="#art-spark" x="7" y="103" width="18" height="18" fill="#FFF"></use></g>
+  <g class="f f2"><circle cx="222" cy="128" r="6" fill="#FFF" opacity=".3"></circle><use href="#art-spark" x="214" y="120" width="16" height="16" fill="#FFF"></use></g>
+  <g class="f f3"><circle cx="196" cy="70" r="5" fill="#FFF" opacity=".3"></circle><use href="#art-spark" x="189" y="63" width="14" height="14" fill="#FFF6DA"></use></g>
+  <g class="f f4"><circle cx="42" cy="78" r="5" fill="#FFF" opacity=".3"></circle><use href="#art-spark" x="35" y="71" width="14" height="14" fill="#FFF6DA"></use></g>
+  <g class="sp"><use href="#art-spark" x="150" y="44" width="12" height="12" fill="#FF9AD5"></use></g>
+  <g class="sp s2"><use href="#art-spark" x="70" y="56" width="10" height="10" fill="#7EE0FF"></use></g>
+</svg>
+
+<style>
+  .dust path { animation: art-pasarela-tw 4s ease-in-out infinite; }
+  .dust path + path { animation-duration: 5.5s; animation-delay: -2s; }
+  .dust path + path + path { animation-duration: 6.5s; animation-delay: -3.5s; }
+  .lights { animation: art-pasarela-run 1.6s linear infinite; }
+  .beam { animation: art-pasarela-sweep 6s ease-in-out infinite; }
+  .b1 { transform-origin: 22px 18px; }
+  .b2 { transform-origin: 218px 18px; animation-delay: -3s; }
+  .shine { animation: art-pasarela-shine 5s ease-in-out infinite; }
+  .boot { transform-origin: 120px 138px; animation: art-pasarela-turn 5s ease-in-out infinite; }
+  .hop { transform-origin: 120px 138px; }
+  .f, .sp { transform-box: fill-box; transform-origin: center; }
+  .f { opacity: 0; animation: art-pasarela-flash 4.3s ease-out infinite; }
+  .f1, .f3 { opacity: 1; }
+  .f1 { animation-duration: 3.7s; animation-delay: -1s; }
+  .f2 { animation-duration: 5.1s; animation-delay: -4.6s; }
+  .f3 { animation-delay: -2.1s; }
+  .f4 { animation-duration: 6.2s; animation-delay: -3.3s; }
+  .sp { animation: art-pasarela-tw 3.6s ease-in-out infinite; }
+  .s2 { animation-delay: -1.7s; }
+  :global(.art-host:hover) .f { animation-duration: 1.1s; }
+  :global(.art-host:hover) .f2, :global(.art-host:hover) .f4 { animation-duration: 0.8s; }
+  :global(.art-host:hover) .hop { animation: art-pasarela-hop 1.4s ease-in-out infinite; }
+  :global(.art-host:hover) .beam { animation-duration: 2.4s; }
+  @keyframes art-pasarela-tw { 50% { opacity: 0.2; } }
+  @keyframes art-pasarela-run { to { stroke-dashoffset: 12; } }
+  @keyframes art-pasarela-sweep {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(9deg); }
+    75% { transform: rotate(-9deg); }
+  }
+  @keyframes art-pasarela-shine {
+    0% { transform: translateX(0); opacity: 0; }
+    20%, 70% { opacity: 0.6; }
+    100% { transform: translateX(40px); opacity: 0; }
+  }
+  @keyframes art-pasarela-turn {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(0.86) rotate(-1.5deg); }
+  }
+  @keyframes art-pasarela-flash {
+    0%, 86%, 100% { opacity: 0; transform: scale(0.4); }
+    90% { opacity: 1; transform: scale(1.25); }
+  }
+  @keyframes art-pasarela-hop {
+    0%, 55%, 100% { transform: translateY(0); }
+    20% { transform: translateY(-12px) rotate(-3deg); }
+    38% { transform: translateY(0) scaleY(0.96); }
+  }
+</style>

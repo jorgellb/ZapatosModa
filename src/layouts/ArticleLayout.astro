@@ -9,6 +9,9 @@ import { CATEGORIES, SITE } from '../config/site';
 import { formatDate } from '../lib/content/format';
 import { relatedTo, type Article } from '../lib/content/queries';
 import { articleLd, breadcrumbLd, faqLd } from '../lib/seo/jsonld';
+import HeadArt from '../components/art/HeadArt.astro';
+import Seam from '../components/Seam.astro';
+import { artFor } from '../lib/art/art';
 import '../styles/prose.css';
 
 interface Props {
@@ -23,6 +26,7 @@ if (!author) throw new Error(`Autor "${data.author.id}" no encontrado para el ar
 const category = CATEGORIES.find((c) => c.id === data.category)!;
 const { Content } = await render(article);
 const related = relatedTo(article, all);
+const art = artFor(data.category, data.art);
 
 const url = `${SITE.url}/${article.id}/`;
 const authorUrl = `${SITE.url}/autor/${author.id}/`;
@@ -52,6 +56,8 @@ const jsonLd = [
 <BaseLayout meta={{ title: data.title, description: data.description, path: `/${article.id}/`, image, type: 'article' }} jsonLd={jsonLd}>
   <article class="container article">
     <Breadcrumbs items={crumbs} />
+    <div class="read-progress" aria-hidden="true"></div>
+    <HeadArt name={art} class="article-head">
     <header>
       <p class:list={['eyebrow', { spon: data.sponsored }]}>{data.sponsored ? 'Patrocinado' : category.label}</p>
       <h1>{data.title}</h1>
@@ -71,22 +77,26 @@ const jsonLd = [
         }
       </p>
     </header>
+    </HeadArt>
     {data.sponsored && <SponsoredNotice sponsor={data.sponsored.sponsor} disclosure={data.sponsored.disclosure} />}
-    <div class="prose" data-pagefind-body data-link-policy={linkRel ?? 'none'}>
+    <div class="prose" data-progress-target data-pagefind-body data-link-policy={linkRel ?? 'none'}>
       <Content />
     </div>
     {data.faq.length > 0 && <Faq faq={data.faq} />}
   </article>
   {
     related.length > 0 && (
-      <section class="container related" aria-labelledby="sigue-leyendo">
-        <h2 id="sigue-leyendo">Sigue leyendo</h2>
-        <div class="cards">
-          {related.map((r) => (
-            <ArticleCard article={r} />
-          ))}
-        </div>
-      </section>
+      <>
+        <Seam />
+        <section class="container related" aria-labelledby="sigue-leyendo">
+          <h2 id="sigue-leyendo">Sigue leyendo</h2>
+          <div class="cards">
+            {related.map((r) => (
+              <ArticleCard article={r} />
+            ))}
+          </div>
+        </section>
+      </>
     )
   }
 </BaseLayout>
@@ -120,7 +130,7 @@ const jsonLd = [
     text-underline-offset: 4px;
   }
   .related {
-    margin-top: 96px;
+    margin-top: 40px;
   }
   .related h2 {
     margin-bottom: 24px;

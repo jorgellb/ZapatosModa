@@ -1,0 +1,79 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config/site';
+import { breadcrumbLd, faqLd, webApplicationLd } from '../lib/seo/jsonld';
+import '../styles/prose.css';
+
+interface Props {
+  /** Título del h1 y de la pestaña. */
+  title: string;
+  /** Meta description (140–160 caracteres). */
+  description: string;
+  path: string;
+  eyebrow: string;
+  lead: string;
+  /** Nombre de la herramienta para los datos estructurados y las migas. */
+  appName: string;
+  /** Imagen OG generada en /og/<ogSlug>.png. */
+  ogSlug: string;
+  faq: { q: string; a: string }[];
+}
+
+const { title, description, path, eyebrow, lead, appName, ogSlug, faq } = Astro.props;
+const url = `${SITE.url}${path}`;
+const crumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: 'Herramientas', href: '/herramientas/' },
+  { name: appName, href: path },
+];
+const jsonLd = [
+  webApplicationLd({ name: appName, url, description }),
+  breadcrumbLd(crumbs.map((c) => ({ name: c.name, url: `${SITE.url}${c.href}` }))),
+  faqLd(faq),
+].filter((x): x is object => x !== null);
+---
+
+<BaseLayout meta={{ title, description, path, image: `/og/${ogSlug}.png` }} jsonLd={jsonLd}>
+  <div class="container tool" data-pagefind-body>
+    <Breadcrumbs items={crumbs} />
+    <header class="tool-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lead">{lead}</p>
+    </header>
+    <section class="tool-app" aria-label={appName}>
+      <slot name="app" />
+    </section>
+    <div class="prose tool-prose">
+      <slot />
+    </div>
+    <div class="tool-faq">
+      <Faq faq={faq} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .tool {
+    padding-top: 28px;
+  }
+  .tool-head {
+    max-width: 780px;
+    margin: 26px 0 40px;
+  }
+  .tool-head h1 {
+    margin: 14px 0 16px;
+  }
+  .tool-app {
+    margin-bottom: 72px;
+  }
+  .tool-prose,
+  .tool-faq {
+    max-width: var(--measure);
+  }
+  .tool-faq {
+    margin-top: 56px;
+  }
+</style>

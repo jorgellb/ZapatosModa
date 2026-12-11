@@ -87,3 +87,19 @@ export function personLd(p: { name: string; url: string; description: string; im
     ...(p.sameAs.length ? { sameAs: p.sameAs } : {}),
   };
 }
+
+export function webApplicationLd(app: { name: string; url: string; description: string }, site: SiteRef = SITE): object {
+  return {
+    '@context': CONTEXT,
+    '@type': 'WebApplication',
+    name: app.name,
+    url: app.url,
+    description: app.description,
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    inLanguage: 'es-ES',
+    publisher: publisher(site),
+  };
+}

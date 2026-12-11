@@ -1,0 +1,78 @@
+---
+import { SIZE_GROUPS, formatSize, sizeTable, type SizeGroup } from '../../lib/tools/sizes';
+
+interface Props {
+  group: SizeGroup;
+}
+
+const { group } = Astro.props;
+const rows = sizeTable(group);
+const label = SIZE_GROUPS.find((g) => g.id === group)!.label;
+---
+
+<div class="size-table">
+  <table>
+    <caption>Tabla de tallas de calzado · {label}</caption>
+    <thead>
+      <tr>
+        <th scope="col">EU</th>
+        <th scope="col">UK</th>
+        <th scope="col">US</th>
+        <th scope="col">Pie (cm)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <th scope="row">{formatSize(r.eu)}</th>
+            <td>{r.uk}</td>
+            <td>{r.us}</td>
+            <td>{formatSize(r.footCm)}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .size-table {
+    overflow-x: auto;
+    margin-block: 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  caption {
+    padding: 14px 16px 6px;
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  th,
+  td {
+    padding: 9px 16px;
+    text-align: left;
+    border-top: 1px solid var(--line);
+  }
+  thead th {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--mute);
+  }
+  tbody th {
+    font-weight: 700;
+  }
+  tbody tr:nth-child(odd) {
+    background: rgba(244, 238, 255, 0.03);
+  }
+</style>

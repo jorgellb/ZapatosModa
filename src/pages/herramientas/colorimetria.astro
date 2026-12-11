@@ -1,0 +1,159 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ColorWheel from '../../components/tools/ColorWheel';
+import SeasonTest from '../../components/tools/SeasonTest';
+import { SEASONS, SEASON_IDS } from '../../lib/tools/color';
+
+const faq = [
+  {
+    q: '¿Qué color de zapatos va con todo?',
+    a: 'Los neutros: camel o coñac si tu ropa tiende a tonos cálidos, y gris, azul marino o negro si tiende a fríos. El blanco roto en zapatillas funciona con casi cualquier color.',
+  },
+  {
+    q: '¿Qué es un color complementario?',
+    a: 'El que está justo enfrente en la rueda de color, como el azul y el naranja. Juntos crean el máximo contraste, así que el zapato se convierte en el centro de atención.',
+  },
+  {
+    q: '¿Cómo sé si soy cálida o fría?',
+    a: 'Mira las venas de la muñeca con luz natural (verdosas apuntan a cálido, azuladas a frío) y compara oro y plata o marfil y blanco óptico junto a tu cara. El test de esta página combina esas pistas.',
+  },
+  {
+    q: '¿La colorimetría importa en los zapatos si están lejos de la cara?',
+    a: 'Importa menos que en una camisa o un pañuelo, pero suma: unos zapatos de tu paleta conectan con el resto del look. Donde más se nota es en botines, bolsos y accesorios que repiten el color del calzado.',
+  },
+];
+---
+
+<ToolLayout
+  title="Colorimetría del calzado: qué zapatos van con tu ropa"
+  description="Rueda de color interactiva: toca el color de tu prenda y descubre tres tonos de zapato que combinan. Además, las 4 estaciones y un test de colorimetría personal."
+  path="/herramientas/colorimetria/"
+  eyebrow="Herramienta · Colorimetría"
+  lead="Toca el color de tu prenda en la rueda. Te enseñamos tres tonos de zapato que combinan y por qué funcionan. Más abajo, tu estación de color y su paleta de calzado."
+  appName="Rueda de colorimetría para calzado"
+  ogSlug="herramientas-colorimetria"
+  faq={faq}
+>
+  <ColorWheel slot="app" uid="tool" client:visible />
+
+  <h2>Las tres formas de acertar con el color</h2>
+  <ul>
+    <li>
+      <strong>Complementario.</strong> El color opuesto en la rueda. Contraste máximo: con un jersey verde, unos zapatos magenta o burdeos no pasan desapercibidos. Úsalo cuando quieras que el calzado sea el protagonista y el resto del look sea sencillo.
+    </li>
+    <li>
+      <strong>Análogo.</strong> El vecino en la rueda. Armonía suave y elegante: con un pantalón azul, unos zapatos violeta o turquesa apagado. Funciona muy bien en looks de oficina.
+    </li>
+    <li>
+      <strong>Neutro.</strong> Camel o coñac para ropa de tonos cálidos y gris, azul marino o negro para tonos fríos. Es la opción que nunca falla y la base de cualquier zapatero.
+    </li>
+  </ul>
+  <p>Tienes ejemplos para cada prenda, del vaquero al traje gris, en la guía <a href="/colores-zapatos-y-ropa/">qué color de zapatos combina con cada color de ropa</a>.</p>
+
+  <h2 id="estaciones">Las 4 estaciones de la colorimetría personal</h2>
+  <p>
+    La colorimetría personal agrupa a las personas en cuatro estaciones según el subtono de su piel (cálido o frío) y la intensidad de sus rasgos (clara o profunda). Cada estación tiene colores que la favorecen, también en el calzado.
+  </p>
+  <div class="seasons-grid">
+    {
+      SEASON_IDS.map((id) => {
+        const s = SEASONS[id];
+        return (
+          <section class="season-card" id={id} aria-labelledby={`t-${id}`}>
+            <h3 id={`t-${id}`}>
+              {s.name} <span>· {s.traits}</span>
+            </h3>
+            <ul class="sw" aria-label={`Colores de calzado para ${s.name}`}>
+              {s.swatches.map((sw) => (
+                <li>
+                  <span style={`background:${sw.hex}`} />
+                  {sw.name}
+                </li>
+              ))}
+            </ul>
+            <p><strong>Evita:</strong> {s.avoid}</p>
+            <p><strong>Básicos:</strong> {s.basics}</p>
+          </section>
+        );
+      })
+    }
+  </div>
+  <p>Más detalle, con ideas de zapatero para cada estación, en <a href="/colorimetria-personal-calzado/">colorimetría personal: qué calzado favorece a cada estación</a>.</p>
+
+  <h2 id="test">Test: ¿cuál es tu estación?</h2>
+  <p>Cinco preguntas rápidas. Hazlo con luz natural, sin maquillaje y delante de un espejo.</p>
+  <div class="season-test">
+    <SeasonTest client:visible />
+  </div>
+
+  <h2>Siguiente paso</h2>
+  <p>
+    Con los colores claros, toca acertar con la forma: mira los <a href="/tipos-de-horma/">tipos de horma</a> y los <a href="/materiales-del-calzado/">materiales del calzado</a>, o sigue los <a href="/pasos/">5 pasos para elegir el mejor calzado</a>.
+  </p>
+</ToolLayout>
+
+<style>
+  .seasons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+  }
+  .season-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(31, 18, 56, 0.5);
+    scroll-margin-top: 24px;
+  }
+  .season-card:target {
+    border-color: var(--gold);
+  }
+  .season-card h3 {
+    margin: 0 0 12px;
+  }
+  .season-card h3 span {
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--mute);
+  }
+  .season-card p {
+    margin: 10px 0 0;
+    font-size: 15px;
+  }
+  .sw {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .sw li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+  }
+  .sw span {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25);
+  }
+  .season-test {
+    margin: 24px 0 8px;
+    max-width: none;
+  }
+  #test,
+  #estaciones {
+    scroll-margin-top: 24px;
+  }
+  @media (max-width: 640px) {
+    .seasons-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,5 +1,5 @@
 import { it, expect } from 'vitest';
-import { articleLd, breadcrumbLd, faqLd, organizationLd } from './jsonld';
+import { articleLd, breadcrumbLd, faqLd, organizationLd, webApplicationLd } from './jsonld';
 
 it('article has author Person, ISO dates and publisher', () => {
   const ld = articleLd({
@@ -30,4 +30,18 @@ it('faq is null when empty', () => {
 });
 it('organization names the site', () => {
   expect((organizationLd() as any).name).toBe('ZapatosModa');
+});
+it('web application describes a free tool in Spanish', () => {
+  const ld = webApplicationLd({
+    name: 'Conversor de tallas de calzado',
+    url: 'https://zapatosmoda.org/herramientas/conversor-tallas/',
+    description: 'Convierte tu talla entre EU, UK, US y centímetros.',
+  }) as any;
+  expect(ld['@type']).toBe('WebApplication');
+  expect(ld.applicationCategory).toBe('LifestyleApplication');
+  expect(ld.operatingSystem).toBe('Any');
+  expect(ld.isAccessibleForFree).toBe(true);
+  expect(ld.offers).toEqual({ '@type': 'Offer', price: '0', priceCurrency: 'EUR' });
+  expect(ld.inLanguage).toBe('es-ES');
+  expect(ld.publisher.name).toBe('ZapatosModa');
 });

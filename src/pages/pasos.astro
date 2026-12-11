@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import StepsTrail from '../components/StepsTrail.astro';
+import Faq from '../components/Faq.astro';
+import { SITE } from '../config/site';
+import { breadcrumbLd, faqLd } from '../lib/seo/jsonld';
+import '../styles/prose.css';
+
+const crumbs = [
+  { name: 'Inicio', href: '/' },
+  { name: '5 pasos', href: '/pasos/' },
+];
+const faq = [
+  {
+    q: '¿Qué es lo más importante al comprar zapatos?',
+    a: 'La talla y la horma. Un zapato del color perfecto que aprieta o baila en el talón acaba en el armario. Mide tu pie, compáralo con la guía de la marca y prueba el ancho antes que nada.',
+  },
+  {
+    q: '¿A qué hora es mejor comprar zapatos?',
+    a: 'Por la tarde. El pie se hincha un poco a lo largo del día, así que lo que te queda bien a esa hora te seguirá quedando bien por la noche.',
+  },
+  {
+    q: '¿Cuánto espacio debe quedar en la puntera?',
+    a: 'Como referencia, el ancho de un dedo entre el dedo más largo y la punta del zapato, algo más en zapatillas para correr. Los dedos deben poder moverse sin tocar el final.',
+  },
+  {
+    q: '¿Necesito un zapato distinto para cada uso?',
+    a: 'No hace falta uno por ocasión, pero sí distinguir: el calzado para correr, el de montaña y el de vestir resuelven problemas distintos. Para el día a día, un par cómodo y estable sirve para casi todo.',
+  },
+];
+const occasions = [
+  { use: 'Ciudad y día a día', look: 'Suela de goma con algo de amortiguación, contrafuerte firme y empeine que no roce. Zapatillas urbanas, mocasines o botines planos.' },
+  { use: 'Muchas horas de pie', look: 'Base ancha y estable, plantilla extraíble por si necesitas una propia y espacio en la puntera. Evita suelas muy finas y tacones altos.' },
+  { use: 'Oficina formal', look: 'Piel lisa, suela de cuero o goma fina y un montaje que aguante: un cosido Blake es ligero, un Goodyear dura años.' },
+  { use: 'Correr', look: 'Zapatilla de running según tu pisada, con la amortiguación adecuada a la distancia y media talla más si dudas.' },
+  { use: 'Montaña y caminos', look: 'Suela con tacos, puntera reforzada y buena sujeción del tobillo si llevas peso o el terreno es irregular.' },
+  { use: 'Boda o evento', look: 'Estrénalos antes en casa. Mejor un tacón ancho o una cuña que uno fino, y una plantilla antideslizante si la suela es de cuero.' },
+  { use: 'Lluvia', look: 'Piel engrasada o tratada, o una membrana impermeable, y suela de goma con dibujo. El ante sin tratar sufre con el agua.' },
+];
+---
+
+<BaseLayout
+  meta={{
+    title: '5 pasos para elegir el mejor calzado',
+    description: 'Cómo elegir zapatos en 5 pasos: mide tu pie, descubre tu pisada, define el uso, elige colores y acierta con la horma y el material. Con herramientas gratis.',
+    path: '/pasos/',
+    image: '/og/pasos.png',
+  }}
+  jsonLd={[breadcrumbLd(crumbs.map((c) => ({ name: c.name, url: `${SITE.url}${c.href}` }))), faqLd(faq)!]}
+>
+  <div class="container pasos" data-pagefind-body>
+    <Breadcrumbs items={crumbs} />
+    <header>
+      <p class="eyebrow">Paso a paso</p>
+      <h1>5 pasos para elegir <span class="holo">el mejor calzado.</span></h1>
+      <p class="lead">Sigue las huellas. Cada paso es una herramienta o una guía corta, y al final sabes qué zapato buscar y por qué.</p>
+    </header>
+
+    <section class="route" aria-labelledby="recorrido">
+      <h2 id="recorrido" class="visually-hidden">El recorrido</h2>
+      <StepsTrail />
+    </section>
+
+    <div class="prose">
+      <h2 id="medir">1. Mide tu pie</h2>
+      <p>
+        Todo empieza por la talla, y la talla empieza por una medida. Ponte de pie sobre una hoja, por la tarde y con el calcetín que vayas a usar, y mide del talón al dedo más largo. Mide los dos pies y quédate con el mayor.
+      </p>
+      <p>
+        Con ese número, el <a href="/herramientas/conversor-tallas/">conversor de tallas</a> te da tu talla en EU, UK y US. Si quieres el método completo, lee <a href="/como-medir-el-pie/">cómo medirte el pie en casa</a>, y para entender cada columna, la <a href="/tabla-tallas-calzado/">tabla de tallas de calzado</a>.
+      </p>
+
+      <h2 id="pisada">2. Descubre tu pisada</h2>
+      <p>
+        Cómo apoya tu pie decide qué tipo de suela y de sujeción te conviene, sobre todo en zapatillas para correr o caminar mucho. Con unas zapatillas usadas y una huella mojada puedes orientarte en casa.
+      </p>
+      <p>
+        Haz el <a href="/herramientas/test-pisada/">test de pisada</a> y lee la guía de <a href="/tipos-de-pisada/">pisada pronadora, supinadora o neutra</a>. Si tu huella sale casi completa, mira también <a href="/pie-plano-que-zapato/">qué zapato buscar con pie plano</a>.
+      </p>
+
+      <h2 id="uso">3. Define el uso</h2>
+      <p>Un mismo pie necesita zapatos distintos según lo que vaya a hacer. Antes de mirar modelos, piensa para qué los quieres:</p>
+      <table>
+        <thead>
+          <tr><th scope="col">Uso</th><th scope="col">Qué buscar</th></tr>
+        </thead>
+        <tbody>
+          {occasions.map((o) => <tr><th scope="row">{o.use}</th><td>{o.look}</td></tr>)}
+        </tbody>
+      </table>
+      <p>
+        Para correr tienes la guía de <a href="/elegir-zapatillas-running/">cómo elegir zapatillas de running</a>, y para entender por qué unos zapatos duran más que otros, la de <a href="/cosido-goodyear-blake-pegado/">cosido Goodyear, Blake o pegado</a>.
+      </p>
+
+      <h2 id="colores">4. Elige tus colores</h2>
+      <p>
+        El color del zapato puede pasar desapercibido o ser el protagonista. La <a href="/herramientas/colorimetria/">rueda de colorimetría</a> te propone tres tonos para cada color de prenda: complementario, análogo y neutro.
+      </p>
+      <p>
+        Si quieres ir más allá, descubre tu estación con el test y lee <a href="/colorimetria-personal-calzado/">qué calzado favorece a cada estación</a> y <a href="/colores-zapatos-y-ropa/">qué zapatos combinan con cada color de ropa</a>.
+      </p>
+
+      <h2 id="horma">5. Acierta con horma y material</h2>
+      <p>
+        Dos zapatos de la misma talla pueden sentarte muy distinto. La horma decide el ancho, el volumen del empeine y la forma de la puntera; el material, cómo transpira, cómo da de sí y cómo envejece.
+      </p>
+      <p>
+        Aprende a detectar si un zapato te viene estrecho en <a href="/tipos-de-horma/">tipos de horma</a> y elige bien el material con la guía de <a href="/materiales-del-calzado/">piel, ante, sintético o tejido técnico</a>.
+      </p>
+    </div>
+
+    <div class="faq-wrap">
+      <Faq faq={faq} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .pasos {
+    padding-top: 28px;
+  }
+  header {
+    max-width: 780px;
+    margin: 26px 0 36px;
+  }
+  header h1 {
+    margin: 14px 0 16px;
+  }
+  .route {
+    margin-bottom: 72px;
+  }
+  .prose h2 {
+    scroll-margin-top: 24px;
+  }
+  .faq-wrap {
+    max-width: var(--measure);
+    margin-top: 56px;
+  }
+</style>

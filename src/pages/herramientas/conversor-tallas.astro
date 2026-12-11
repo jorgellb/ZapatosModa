@@ -1,0 +1,105 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import SizeConverter from '../../components/tools/SizeConverter';
+import SizeTable from '../../components/tools/SizeTable.astro';
+
+const faq = [
+  {
+    q: '¿Qué talla de EE. UU. es una 42?',
+    a: 'En hombre, una 42 europea suele equivaler a una 9 de EE. UU. y una 8 del Reino Unido, para un pie de unos 26,5 cm. En mujer, la 42 se acerca a una 10 de EE. UU.',
+  },
+  {
+    q: '¿Por qué la talla US de mujer es distinta de la de hombre?',
+    a: 'Porque Estados Unidos usa escalas diferentes: la de mujer va aproximadamente dos números por encima de la británica y la de hombre, uno. Por eso una 38 europea es una 7 de mujer pero una 6 de hombre.',
+  },
+  {
+    q: '¿Qué hago si estoy entre dos tallas?',
+    a: 'Elige la mayor, sobre todo en zapatillas para correr y calzado cerrado de invierno. Un cordón bien ajustado o una plantilla fina corrigen medio número; un zapato corto no tiene arreglo.',
+  },
+  {
+    q: '¿Es fiable el conversor para todas las marcas?',
+    a: 'Es una conversión genérica y orientativa. Cada marca usa sus propias hormas y puede variar media talla o más, así que conviene comprobar siempre la guía de tallas de la marca antes de comprar.',
+  },
+];
+---
+
+<ToolLayout
+  title="Conversor de tallas de zapatos: EU, UK, US y cm"
+  description="Convierte tu talla de calzado entre EU, UK, US y centímetros para mujer, hombre y niño. Mide tu pie o escribe tu talla y mira las tablas completas."
+  path="/herramientas/conversor-tallas/"
+  eyebrow="Herramienta · Tallas"
+  lead="Escribe el largo de tu pie o la talla que ya conoces y te damos la equivalencia en los cuatro sistemas. Debajo tienes las tablas completas y cómo medirte en casa."
+  appName="Conversor de tallas de calzado"
+  ogSlug="herramientas-conversor-tallas"
+  faq={faq}
+>
+  <SizeConverter slot="app" client:visible />
+
+  <h2>Cómo medirte el pie en casa</h2>
+  <figure class="measure">
+    <svg viewBox="0 0 520 310" role="img" aria-labelledby="measure-title">
+      <title id="measure-title">Pie descalzo sobre una hoja, con el talón contra la pared: se mide el largo desde la pared hasta el dedo más largo, y el ancho en la zona más ancha del antepié</title>
+      <rect x="40" y="18" width="200" height="260" rx="6" fill="#F4EEFF" opacity=".08" stroke="#B7A9D6" stroke-dasharray="4 6"></rect>
+      <path d="M140,32 C176,34 196,62 198,104 C200,142 186,170 184,204 C182,238 176,268 146,276 C112,278 96,252 98,220 C100,190 88,160 90,124 C92,74 104,30 140,32 Z" fill="none" stroke="#F2C46D" stroke-width="2.5"></path>
+      <circle cx="122" cy="44" r="9" fill="none" stroke="#F2C46D" stroke-width="2"></circle>
+      <line x1="40" y1="32" x2="240" y2="32" stroke="#FF9AD5" stroke-width="2" stroke-dasharray="6 4"></line>
+      <line x1="92" y1="104" x2="198" y2="104" stroke="#7EE0FF" stroke-width="1.5" stroke-dasharray="3 4"></line>
+      <line x1="20" y1="279" x2="500" y2="279" stroke="#B7A9D6" stroke-width="3"></line>
+      <text x="40" y="300" fill="#B7A9D6" font-size="12" font-family="Geist Mono Variable, monospace">PARED (EL TALÓN TOCA AQUÍ)</text>
+      <line x1="272" y1="32" x2="272" y2="277" stroke="#7EE0FF" stroke-width="2"></line>
+      <path d="M264,42 L272,32 L280,42 M264,267 L272,277 L280,267" fill="none" stroke="#7EE0FF" stroke-width="2"></path>
+      <text x="290" y="140" fill="#F4EEFF" font-size="20" font-family="Anybody Variable, sans-serif" font-weight="700">Largo</text>
+      <text x="290" y="164" fill="#B7A9D6" font-size="14" font-family="Geist Variable, sans-serif">de la pared al dedo más largo</text>
+      <text x="290" y="212" fill="#F4EEFF" font-size="20" font-family="Anybody Variable, sans-serif" font-weight="700">Ancho</text>
+      <text x="290" y="236" fill="#B7A9D6" font-size="14" font-family="Geist Variable, sans-serif">la zona más ancha del antepié</text>
+    </svg>
+  </figure>
+  <ol>
+    <li>Pon una hoja en el suelo pegada a la pared. Hazlo por la tarde, cuando el pie está algo más hinchado.</li>
+    <li>Ponte de pie sobre la hoja con el talón contra la pared y con el calcetín que vayas a usar.</li>
+    <li>Marca con un lápiz, en vertical, el punto del dedo más largo. Puede no ser el gordo.</li>
+    <li>Mide en centímetros desde el borde de la hoja hasta la marca. Repite con el otro pie y quédate con la medida mayor.</li>
+    <li>Escribe ese número en el conversor, eligiendo "Largo del pie (cm)".</li>
+  </ol>
+  <p>
+    Tienes el paso a paso con fotos mentales y errores típicos en la guía <a href="/como-medir-el-pie/">cómo medirte el pie en casa</a>. Si además quieres saber si un zapato te va a quedar estrecho, mira los <a href="/tipos-de-horma/">tipos de horma</a>.
+  </p>
+
+  <h2>Tablas de tallas de calzado</h2>
+  <p>Son las mismas cifras que usa el conversor. La columna "Pie" es el largo del pie descalzo; el zapato mide algo más para dejar holgura.</p>
+  <h3>Mujer</h3>
+  <SizeTable group="mujer" />
+  <h3>Hombre</h3>
+  <SizeTable group="hombre" />
+  <h3>Infantil</h3>
+  <p>En niños, las tallas británicas y estadounidenses tienen su propia escala: la US lleva una C hasta la 13,5 y una Y (juvenil) a partir de la 1. Mide los pies de los niños cada pocos meses, porque crecen rápido.</p>
+  <SizeTable group="infantil" />
+
+  <h2>Por qué no coinciden las tallas entre países</h2>
+  <p>
+    Cada sistema nació con una unidad distinta. La talla europea cuenta en "puntos de París" de dos tercios de centímetro sobre el largo de la horma. La británica y la estadounidense cuentan en tercios de pulgada y empiezan desde números distintos, y la estadounidense además separa mujer y hombre. Por eso las equivalencias nunca son exactas y varían de una tabla a otra.
+  </p>
+  <p>
+    A eso se suma que cada marca fabrica con sus hormas. Dos zapatillas de la 40 pueden medir distinto por dentro. Usa el conversor para orientarte y confirma con la guía de la marca; consulta <a href="/tabla-tallas-calzado/">nuestra tabla de tallas explicada</a> para entender cada columna.
+  </p>
+
+  <h2>Siguiente paso</h2>
+  <p>
+    Con tu talla clara, el siguiente paso es saber cómo pisas: haz el <a href="/herramientas/test-pisada/">test de pisada</a> o sigue la ruta completa de los <a href="/pasos/">5 pasos para elegir el mejor calzado</a>.
+  </p>
+</ToolLayout>
+
+<style>
+  .measure {
+    margin: 24px 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(31, 18, 56, 0.5);
+  }
+  .measure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

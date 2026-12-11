@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import GaitTest from '../../components/tools/GaitTest';
+
+const faq = [
+  {
+    q: '¿Cómo sé si soy pronador o supinador sin ir al podólogo?',
+    a: 'Puedes orientarte mirando el desgaste de unas zapatillas usadas, haciendo la prueba de la huella mojada y observando el talón desde atrás. El test de esta página combina esas pistas, pero no es un diagnóstico.',
+  },
+  {
+    q: '¿Ser pronador es malo?',
+    a: 'No. Todos pronamos un poco al apoyar: es la forma natural de amortiguar. Solo se habla de exceso cuando el pie rueda mucho hacia dentro, y aun así muchas personas no tienen ninguna molestia.',
+  },
+  {
+    q: '¿Qué zapatilla necesito si soy pronador?',
+    a: 'Suele recomendarse una zapatilla de estabilidad o con soporte medial moderado y un buen contrafuerte. Si tienes molestias, lo mejor es que un podólogo valore si necesitas plantilla.',
+  },
+  {
+    q: '¿Cuándo debo hacerme un estudio de la pisada?',
+    a: 'Si tienes dolor persistente en pies, tobillos, rodillas o cadera, lesiones que se repiten o vas a aumentar mucho tu volumen de carrera. Un podólogo puede valorar tu pisada en estático y en movimiento.',
+  },
+];
+---
+
+<ToolLayout
+  title="Test de pisada: ¿neutra, pronadora o supinadora?"
+  description="Test de pisada orientativo en cinco preguntas: descubre si tu pisada es neutra, pronadora o supinadora y qué tipo de zapatilla y plantilla te conviene buscar."
+  path="/herramientas/test-pisada/"
+  eyebrow="Herramienta · Pisada"
+  lead="Cinco preguntas sobre tus zapatillas, tu huella y tus molestias. Al final te decimos tu tipo de pisada orientativo y qué calzado buscar. Ten a mano unas zapatillas usadas."
+  appName="Test de pisada"
+  ogSlug="herramientas-test-pisada"
+  faq={faq}
+>
+  <GaitTest slot="app" client:visible />
+
+  <p class="disclaimer">
+    <strong>Importante:</strong> este test es orientativo y no sustituye a un estudio biomecánico ni a la valoración de un podólogo. Si tienes dolor, consulta a un profesional antes de cambiar de calzado o de plantilla.
+  </p>
+
+  <h2>Qué es la pisada</h2>
+  <p>
+    La pisada es cómo apoya y rueda tu pie desde que el talón toca el suelo hasta que los dedos se despegan. Al apoyar, el pie gira un poco hacia dentro para amortiguar el impacto: eso es la pronación, y es normal.
+  </p>
+  <ul>
+    <li><strong>Neutra:</strong> el pie rueda de forma bastante recta y se impulsa desde el centro del antepié.</li>
+    <li><strong>Pronadora:</strong> el pie rueda hacia dentro más de lo habitual y el arco tiende a hundirse.</li>
+    <li><strong>Supinadora:</strong> el pie apoya y se impulsa por el borde exterior; suele ir con un arco alto.</li>
+  </ul>
+
+  <h2>Tres pruebas caseras para orientarte</h2>
+  <h3>1. El desgaste de la suela</h3>
+  <p>
+    Coge unas zapatillas con muchos kilómetros. Es normal algo de desgaste en el borde exterior del talón, porque ahí apoya primero mucha gente. Fíjate en el resto: si el desgaste se concentra en el borde interior y bajo el dedo gordo, apunta a pronación; si recorre todo el borde exterior, a supinación.
+  </p>
+  <h3>2. La huella mojada</h3>
+  <p>
+    Mójate la planta y pisa con el peso repartido sobre un cartón o un papel oscuro. Si se ve casi toda la planta, tu arco es bajo. Si talón y antepié se unen por una franja de anchura media, es la huella más habitual. Si solo los une una línea fina, o no se unen, tu arco es alto.
+  </p>
+  <h3>3. El talón visto desde atrás</h3>
+  <p>
+    Pon las zapatillas usadas sobre una mesa, a la altura de los ojos, y míralas desde atrás. Un contrafuerte que se vence hacia dentro apunta a pronación; hacia fuera, a supinación.
+  </p>
+
+  <h2>Y ahora, ¿qué zapato?</h2>
+  <p>
+    El resultado del test te dice qué tipo de zapatilla buscar. Para profundizar, lee <a href="/tipos-de-pisada/">pisada pronadora, supinadora o neutra</a>, la guía de <a href="/elegir-zapatillas-running/">cómo elegir zapatillas de running</a> y, si tu huella sale casi completa, la de <a href="/pie-plano-que-zapato/">pie plano</a>. No olvides acertar con la talla en el <a href="/herramientas/conversor-tallas/">conversor de tallas</a>.
+  </p>
+</ToolLayout>
+
+<style>
+  .disclaimer {
+    padding: 14px 18px;
+    border-left: 3px solid var(--gold);
+    border-radius: 8px;
+    background: rgba(242, 196, 109, 0.08);
+    font-size: 16px;
+  }
+</style>

@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Constellations from '../components/Constellations.astro';
+import ColorWheel from '../components/tools/ColorWheel';
+import SeasonChips from '../components/SeasonChips.astro';
+import StepsTrail from '../components/StepsTrail.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { CATEGORIES, SITE } from '../config/site';
 import { getPublishedArticles } from '../lib/content/queries';
@@ -23,12 +26,35 @@ const latest = (await getPublishedArticles()).slice(0, 6);
       </h1>
       <p class="lead">Talla, pisada, ocasión y color. Te guiamos paso a paso y te contamos la moda del calzado sin tecnicismos.</p>
       <div class="ctas">
-        <a class="btn" href="/guias/">Explorar guías</a>
-        <a class="btn ghost" href="/buscar/">Buscar</a>
+        <a class="btn" href="/pasos/">Empezar los 5 pasos</a>
+        <a class="btn ghost" href="/herramientas/">Ver herramientas</a>
       </div>
     </div>
     <div class="stage">
       <Constellations />
+    </div>
+  </section>
+
+  <section class="band color-band" aria-labelledby="colorimetria">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Colorimetría</p>
+        <h2 id="colorimetria">¿Qué zapato va con <em>lo que llevas puesto?</em></h2>
+        <p class="sec-lead">Toca el color de tu prenda en la rueda. Te enseñamos tres tonos de zapato que combinan y por qué funcionan.</p>
+      </div>
+      <ColorWheel uid="home" client:visible />
+      <SeasonChips />
+    </div>
+  </section>
+
+  <section class="band steps-band" aria-labelledby="pasos">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">Paso a paso</p>
+        <h2 id="pasos">5 pasos para elegir <em>el mejor calzado</em></h2>
+        <p class="sec-lead">Sigue las huellas. Cada paso es una herramienta o una guía corta, y al final tienes tu zapato ideal.</p>
+      </div>
+      <StepsTrail />
     </div>
   </section>
 
@@ -129,11 +155,48 @@ const latest = (await getPublishedArticles()).slice(0, 6);
   .sec-head {
     margin-bottom: 32px;
   }
+  .sec-head {
+    max-width: 760px;
+  }
   .sec-head h2 {
     margin-top: 12px;
   }
+  .sec-head h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .sec-lead {
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--mute);
+  }
+  .band {
+    position: relative;
+    padding-block: 90px;
+  }
+  .color-band {
+    margin-top: 40px;
+    background: linear-gradient(180deg, var(--night), var(--velvet));
+  }
+  .steps-band {
+    background: linear-gradient(180deg, var(--velvet) 0%, var(--plum) 62%, var(--night) 100%);
+    overflow-x: clip;
+  }
+  .steps-band::after {
+    content: '';
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -120px;
+    height: 240px;
+    background: radial-gradient(closest-side, rgba(255, 170, 120, 0.2), transparent);
+    pointer-events: none;
+  }
   .latest {
-    margin-top: 64px;
+    position: relative;
+    z-index: 1;
+    margin-top: 72px;
   }
   .cards {
     display: grid;
@@ -183,6 +246,11 @@ const latest = (await getPublishedArticles()).slice(0, 6);
     font-size: 14px;
     line-height: 1.5;
     color: var(--mute);
+  }
+  @media (max-width: 720px) {
+    .band {
+      padding-block: 64px;
+    }
   }
   @media (max-width: 980px) {
     .hero {

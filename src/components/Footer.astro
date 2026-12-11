@@ -8,6 +8,12 @@ const about = [
   { href: '/publicidad/', label: 'Publicidad' },
   { href: '/contacto/', label: 'Contacto' },
 ];
+const tools = [
+  { href: '/herramientas/conversor-tallas/', label: 'Conversor de tallas' },
+  { href: '/herramientas/colorimetria/', label: 'Colorimetría' },
+  { href: '/herramientas/test-pisada/', label: 'Test de pisada' },
+  { href: '/pasos/', label: '5 pasos' },
+];
 const legal = [
   { href: '/aviso-legal/', label: 'Aviso legal' },
   { href: '/privacidad/', label: 'Privacidad' },
@@ -21,9 +27,13 @@ const legal = [
       <Logo size={22} />
       <p>{SITE.description}</p>
     </div>
-    <nav aria-label="Secciones">
+    <nav aria-label="Secciones del pie">
       <p class="eyebrow">Secciones</p>
       <ul>{CATEGORIES.map((c) => <li><a href={`/${c.id}/`}>{c.label}</a></li>)}</ul>
+    </nav>
+    <nav aria-label="Herramientas">
+      <p class="eyebrow">Herramientas</p>
+      <ul>{tools.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </nav>
     <nav aria-label="ZapatosModa">
       <p class="eyebrow">ZapatosModa</p>
@@ -52,7 +62,7 @@ const legal = [
   }
   .grid {
     display: grid;
-    grid-template-columns: 1.6fr repeat(3, 1fr);
+    grid-template-columns: 1.6fr repeat(4, 1fr);
     gap: 40px;
     padding-block: 56px 40px;
   }

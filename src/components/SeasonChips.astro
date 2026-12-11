@@ -1,0 +1,67 @@
+---
+import { SEASONS, SEASON_IDS } from '../lib/tools/color';
+---
+
+<div class="seasons">
+  <span class="eyebrow">Tu estación</span>
+  {
+    SEASON_IDS.map((id) => (
+      <a class="season" href={`/herramientas/colorimetria/#${id}`}>
+        <span class="dots" aria-hidden="true">
+          {SEASONS[id].swatches.slice(0, 4).map((s) => (
+            <b style={`background:${s.hex}`} />
+          ))}
+        </span>
+        {SEASONS[id].name}
+      </a>
+    ))
+  }
+  <a class="test" href="/herramientas/colorimetria/#test">¿No sabes cuál es la tuya? Haz el test →</a>
+</div>
+
+<style>
+  .seasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    margin-top: 54px;
+  }
+  .seasons .eyebrow {
+    margin-right: 6px;
+  }
+  .season {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .season:hover {
+    border-color: rgba(242, 196, 109, 0.5);
+  }
+  .dots {
+    display: flex;
+  }
+  .dots b {
+    width: 14px;
+    height: 14px;
+    margin-left: -4px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--velvet);
+  }
+  .dots b:first-child {
+    margin-left: 0;
+  }
+  .test {
+    margin-left: 8px;
+    font-size: 14px;
+    color: var(--gold);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(242, 196, 109, 0.4);
+  }
+</style>
